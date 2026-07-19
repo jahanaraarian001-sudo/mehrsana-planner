@@ -1217,11 +1217,15 @@ function renderTodos(){
       <div class="todo-check">${t.checked ? '✓' : ''}</div>
       <div class="todo-text">${t.emoji} ${escapeHtml(t.text)}</div>
       <div class="todo-time">${toFa(t.time || '--:--')}</div>
+      ${t.time ? '<button class="todo-edit phone-alarm-btn" title="آلارم گوشی برای این هدف">⏰+</button>' : ''}
       <button class="todo-edit">✎</button>
       <button class="todo-del">✕</button>
     `;
     row.querySelector('.todo-check').addEventListener('click', ()=> toggleTodo(t.id));
-    row.querySelector('.todo-edit').addEventListener('click', ()=>{
+    if(t.time){
+      row.querySelector('.phone-alarm-btn').addEventListener('click', ()=> addToPhoneAlarm({time: t.time, label: t.emoji + ' ' + t.text}));
+    }
+    row.querySelectorAll('.todo-edit')[t.time ? 1 : 0].addEventListener('click', ()=>{
       editingTodoId = t.id; editEmojiChoice = t.emoji; renderTodos();
     });
     row.querySelector('.todo-del').addEventListener('click', ()=> deleteTodo(t.id));
@@ -1337,9 +1341,6 @@ function renderWeek(){
     col.appendChild(span);
     row.appendChild(col);
   });
-  const banner = document.getElementById('trophyBanner');
-  const allDone = weekProgress.every(Boolean);
-  banner.classList.toggle('show', allDone);
 }
 function finishDay(){
   if(todos.length === 0) return;
@@ -1359,12 +1360,38 @@ function finishDay(){
   weekProgress[idx] = true;
   saveJSON('weekProgress', weekProgress);
   renderWeek();
-  if(weekProgress.every(Boolean)){
+
+  if(idx === 6){ // جمعه = آخر هفته
+    const doneCount = weekProgress.filter(Boolean).length;
+    showWeeklyReward(doneCount);
     setTimeout(()=>{
       weekProgress = [false,false,false,false,false,false,false];
       saveJSON('weekProgress', weekProgress);
-    }, 4000);
+      renderWeek();
+    }, 6000);
+  } else {
+    document.getElementById('trophyBanner').classList.remove('show');
   }
+}
+
+function weekTierInfo(count){
+  if(count >= 7) return {emoji:'🏆🥕', title:'جام هویجی طلایی', desc:'یک هفته‌ی کامل و بی‌نقص! موچی و لوفی خیلی بهت افتخار می‌کنن 🐇🐶', bonus:50};
+  if(count >= 5) return {emoji:'🥈🥕', title:'جام هویجی نقره‌ای', desc:'هفته‌ی خیلی خوبی بود! یه‌کم دیگه تا طلایی مونده', bonus:30};
+  if(count >= 3) return {emoji:'🥉🥕', title:'جام هویجی برنزی', desc:'شروع خوبی بود، هفته‌ی بعد بهتره', bonus:15};
+  return null;
+}
+function showWeeklyReward(count){
+  const banner = document.getElementById('trophyBanner');
+  const tier = weekTierInfo(count);
+  if(!tier){
+    banner.classList.remove('show');
+    return;
+  }
+  banner.innerHTML = `<span class="cup">${tier.emoji}</span>${tier.title}<br><span style="font-weight:600;font-size:11px;opacity:.85;">${tier.desc}</span>`;
+  banner.classList.add('show');
+  points += tier.bonus;
+  saveJSON('points', points);
+  renderStats();
 }
 function flashHint(msg){
   const hint = document.getElementById('emptyHint');
@@ -1422,15 +1449,26 @@ function renderAlarms(){
   });
 }
 
+function openIntentUrl(intentUrl){
+  try{
+    const a = document.createElement('a');
+    a.href = intentUrl;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  }catch(e){
+    window.location.href = intentUrl;
+  }
+}
 function addToPhoneAlarm(a){
   const [hhStr, mmStr] = (a.time || '00:00').split(':');
   const hh = parseInt(hhStr, 10) || 0;
   const mm = parseInt(mmStr, 10) || 0;
-  const safeLabel = (a.label || 'یادآوری پلنر مهرسانا').replace(/[;#]/g, '');
+  const safeLabel = encodeURIComponent(a.label || 'یادآوری پلنر مهرسانا');
   const ua = navigator.userAgent || '';
   if(/Android/i.test(ua)){
     const intentUrl = `intent:#Intent;action=android.intent.action.SET_ALARM;i.android.intent.extra.alarm.HOUR=${hh};i.android.intent.extra.alarm.MINUTES=${mm};S.android.intent.extra.alarm.MESSAGE=${safeLabel};end`;
-    window.location.href = intentUrl;
+    openIntentUrl(intentUrl);
   } else {
     alert('این دکمه فقط روی اندروید (Chrome) کار می‌کند. روی آیفون، آلارم را دستی توی اپ ساعت اضافه کن: ' + toFa(a.time));
   }
@@ -1561,11 +1599,11 @@ function addTimer(){
 }
 function addToPhoneTimer(t){
   const seconds = t.minutes * 60;
-  const safeLabel = (t.label || 'تایمر پلنر مهرسانا').replace(/[;#]/g, '');
+  const safeLabel = encodeURIComponent(t.label || 'تایمر پلنر مهرسانا');
   const ua = navigator.userAgent || '';
   if(/Android/i.test(ua)){
     const intentUrl = `intent:#Intent;action=android.intent.action.SET_TIMER;i.android.intent.extra.alarm.LENGTH=${seconds};S.android.intent.extra.alarm.MESSAGE=${safeLabel};b.android.intent.extra.alarm.SKIP_UI=false;end`;
-    window.location.href = intentUrl;
+    openIntentUrl(intentUrl);
   } else {
     alert('این دکمه فقط روی اندروید (Chrome) کار می‌کند.');
   }
@@ -1668,3 +1706,4 @@ if ('serviceWorker' in navigator) {
 </script>
 </body>
 </html>
+
