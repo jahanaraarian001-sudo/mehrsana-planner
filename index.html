@@ -8,6 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
 <meta name="theme-color" content="#b28ee8">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -25,13 +26,15 @@
     --orange-ink:#8a4a1c;
     --ink:#3d3350;
     --ink-soft:#8477a1;
-    --card:#fffcf9;
-    --line:#ece0f9;
+    --card:rgba(255,252,249,0.62);
+    --card-solid:#fffcf9;
+    --line:rgba(203,179,236,0.35);
     --stitch:#cbb3ec;
     --success:#cdeab2;
     --success-deep:#79bb52;
-    --shadow-plush: 0 16px 32px -16px rgba(70,56,104,0.32), 0 3px 10px -3px rgba(70,56,104,0.14);
-    --shadow-soft: 0 8px 18px -10px rgba(70,56,104,0.22);
+    --shadow-plush: 0 24px 50px -22px rgba(178,142,232,0.4), 0 8px 22px -10px rgba(255,157,82,0.2);
+    --shadow-soft: 0 12px 26px -14px rgba(178,142,232,0.32);
+    --glass-blur: blur(16px) saturate(160%);
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
   html,body{margin:0;padding:0;}
@@ -73,6 +76,8 @@
     width:38px;height:38px;
     border-radius:13px;
     background:var(--card);
+    backdrop-filter:var(--glass-blur);
+    -webkit-backdrop-filter:var(--glass-blur);
     border:1px solid var(--line);
     display:flex;align-items:center;justify-content:center;
     font-size:16px;
@@ -99,6 +104,8 @@
     font-weight:700;
     color:var(--ink-soft);
     background:var(--card);
+    backdrop-filter:var(--glass-blur);
+    -webkit-backdrop-filter:var(--glass-blur);
     border:1px solid var(--line);
     border-radius:12px;
     padding:6px 14px;
@@ -114,6 +121,8 @@
   .stat-card{
     flex:1;
     background:var(--card);
+    backdrop-filter:var(--glass-blur);
+    -webkit-backdrop-filter:var(--glass-blur);
     border:1px solid var(--line);
     border-radius:16px;
     padding:10px 12px;
@@ -135,6 +144,8 @@
   .stat-card .stat-value{ font-size:15px; color:var(--ink); font-weight:800; }
   .overall-progress{
     background:var(--card);
+    backdrop-filter:var(--glass-blur);
+    -webkit-backdrop-filter:var(--glass-blur);
     border:1px solid var(--line);
     border-radius:16px;
     padding:12px 14px;
@@ -171,12 +182,14 @@
     margin:0 auto;
     height:62px;
     background:var(--card);
+    backdrop-filter:var(--glass-blur);
+    -webkit-backdrop-filter:var(--glass-blur);
     border-top:1px solid var(--line);
     display:flex;
     align-items:center;
     justify-content:space-around;
     z-index:41;
-    box-shadow:0 -8px 18px -12px rgba(70,56,104,0.28);
+    box-shadow:0 -12px 26px -16px rgba(178,142,232,0.35);
   }
   .nav-item{
     background:none;border:none;
@@ -207,6 +220,8 @@
   /* ---------- Cards (stitched patch look) ---------- */
   .card{
     background:var(--card);
+    backdrop-filter:var(--glass-blur);
+    -webkit-backdrop-filter:var(--glass-blur);
     border-radius:24px;
     box-shadow:var(--shadow-plush);
     padding:18px;
@@ -426,7 +441,9 @@
     display:flex;
     flex-direction:column;
     gap:9px;
-    background:#fff;
+    background:var(--card);
+    backdrop-filter:var(--glass-blur);
+    -webkit-backdrop-filter:var(--glass-blur);
     border:2px dashed var(--lilac-deep);
     border-radius:18px;
     padding:12px 13px;
@@ -649,7 +666,9 @@
   }
   .ringing.show{display:flex;}
   .ringing-box{
-    background:#fff;
+    background:var(--card-solid);
+    backdrop-filter:var(--glass-blur);
+    -webkit-backdrop-filter:var(--glass-blur);
     border-radius:24px;
     padding:28px 26px;
     text-align:center;
@@ -762,33 +781,114 @@
   }
   .mochi-svg-wrap{
     position:absolute;
-    bottom:30px;
+    bottom:26px;
     left:50%;
-    width:130px;
-    height:150px;
+    width:150px;
+    height:190px;
     transform:translateX(-50%);
     transition: left 0.05s linear;
-    filter: drop-shadow(0 10px 10px rgba(70,56,104,0.18));
+  }
+  .mochi-photo-frame{
+    width:100%; height:100%;
+    background:#fff;
+    border-radius:20px;
+    padding:6px 6px 16px;
+    box-shadow:var(--shadow-plush), 0 0 0 1px var(--line);
+    display:flex;
+    overflow:hidden;
+  }
+  .mochi-photo-frame img{
+    width:100%; height:100%;
+    object-fit:cover;
+    border-radius:14px;
+    display:block;
+    transition: filter .3s ease;
+  }
+  .mochi-photo-frame img.evening-tint{
+    filter: brightness(0.82) saturate(1.05) sepia(0.12);
   }
   .mochi-shadow{
     position:absolute;
-    bottom:22px;
+    bottom:18px;
     left:50%;
-    width:74px; height:14px;
+    width:100px; height:16px;
     transform:translateX(-50%);
     background:radial-gradient(ellipse, rgba(70,56,104,0.24) 0%, transparent 72%);
     border-radius:50%;
   }
-  .scene-prop{ position:absolute; filter: drop-shadow(0 4px 4px rgba(70,56,104,0.10)); }
-  .hidden-prop{ display:none !important; }
 
   /* walking animation */
-  .mochi-svg-wrap.walking .mochi-body-group{
+  .mochi-svg-wrap.walking .mochi-photo-frame{
     animation: bob 0.5s infinite ease-in-out;
   }
   @keyframes bob{
-    0%,100%{ transform: translateY(0) rotate(-2deg); }
-    50%{ transform: translateY(-6px) rotate(2deg); }
+    0%,100%{ transform: translateY(0) rotate(-1.5deg); }
+    50%{ transform: translateY(-7px) rotate(1.5deg); }
+  }
+
+  .speech-bubble{
+    position:absolute;
+    bottom:220px;
+    left:50%;
+    transform:translateX(-50%) scale(0.85);
+    background:#fff;
+    color:var(--ink);
+    font-size:12.5px;
+    font-weight:700;
+    padding:10px 15px;
+    border-radius:16px;
+    max-width:230px;
+    text-align:center;
+    line-height:1.6;
+    box-shadow:var(--shadow-plush);
+    opacity:0;
+    pointer-events:none;
+    transition: opacity .25s ease, transform .25s ease;
+    z-index:12;
+  }
+  .speech-bubble::after{
+    content:"";
+    position:absolute;
+    bottom:-7px; left:50%;
+    transform:translateX(-50%);
+    border-width:8px 7px 0 7px;
+    border-style:solid;
+    border-color:#fff transparent transparent transparent;
+  }
+  .speech-bubble.show{
+    opacity:1;
+    transform:translateX(-50%) scale(1);
+  }
+  .mic-indicator{
+    position:absolute;
+    top:2px; right:2px;
+    width:26px; height:26px;
+    border-radius:50%;
+    background:var(--orange-deep);
+    color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    font-size:13px;
+    opacity:0;
+    transform:scale(0.6);
+    transition: all .2s ease;
+    z-index:11;
+    box-shadow:0 4px 10px -2px rgba(255,157,82,0.6);
+  }
+  .mochi-svg-wrap.listening .mic-indicator{
+    opacity:1;
+    transform:scale(1);
+    animation: mic-pulse 1s infinite;
+  }
+  @keyframes mic-pulse{
+    0%,100%{ box-shadow:0 0 0 0 rgba(255,157,82,0.55); }
+    50%{ box-shadow:0 0 0 8px rgba(255,157,82,0); }
+  }
+  .mochi-svg-wrap.listening .mochi-photo-frame{
+    animation: listen-scale 0.9s infinite ease-in-out;
+  }
+  @keyframes listen-scale{
+    0%,100%{ transform:scale(1); }
+    50%{ transform:scale(1.035); }
   }
 
   .tap-hint{
@@ -806,7 +906,213 @@
     box-shadow:var(--shadow-soft);
   }
 
+
+  /* ---------- Breathing mochi ---------- */
+  .mochi-svg-wrap{ animation: breathe 3.2s ease-in-out infinite; }
+  @keyframes breathe{
+    0%,100%{ transform: translateX(-50%) translateY(0) scale(1); }
+    50%{ transform: translateX(-50%) translateY(-3px) scale(1.015); }
+  }
+  .mochi-svg-wrap.walking{ animation: none; }
+
+  /* ---------- Progress glow at 100% ---------- */
+  .progress-track.glow{
+    box-shadow: 0 0 4px 2px rgba(255,157,82,0.55), 0 0 14px 4px rgba(178,142,232,0.35);
+    animation: glow-pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes glow-pulse{
+    0%,100%{ box-shadow: 0 0 4px 2px rgba(255,157,82,0.45), 0 0 12px 3px rgba(178,142,232,0.3); }
+    50%{ box-shadow: 0 0 8px 4px rgba(255,157,82,0.7), 0 0 20px 6px rgba(178,142,232,0.5); }
+  }
+
+  /* ---------- Confetti burst on check ---------- */
+  .confetti-piece{
+    position:absolute;
+    width:6px;height:6px;
+    border-radius:2px;
+    pointer-events:none;
+    animation: confetti-burst .7s ease-out forwards;
+    z-index:5;
+  }
+  @keyframes confetti-burst{
+    0%{ transform: translate(0,0) rotate(0deg); opacity:1; }
+    100%{ transform: var(--tx) var(--ty) rotate(var(--rot)); opacity:0; }
+  }
+
+  /* ---------- Mood tracker ---------- */
+  .mood-row{ display:flex; gap:8px; }
+  .mood-btn{
+    flex:1;
+    display:flex; flex-direction:column; align-items:center; gap:4px;
+    background:var(--bg-1);
+    border:1.5px solid var(--line);
+    border-radius:14px;
+    padding:10px 4px;
+    font-family:inherit;
+    font-size:10.5px;
+    font-weight:700;
+    color:var(--ink-soft);
+    cursor:pointer;
+  }
+  .mood-btn .mood-emoji{ font-size:20px; }
+  .mood-btn.selected{
+    background:var(--orange-1);
+    border-color:var(--orange-deep);
+    color:var(--orange-ink);
+    transform:scale(1.04);
+  }
+
+  /* ---------- Notes ---------- */
+  .note-item{
+    background:var(--bg-1);
+    border-radius:14px;
+    padding:10px 12px;
+    margin-bottom:8px;
+    display:flex;
+    align-items:flex-start;
+    gap:8px;
+  }
+  .note-item .note-text{ flex:1; font-size:13px; font-weight:600; line-height:1.7; white-space:pre-wrap; }
+  .note-item .note-del{ border:none; background:transparent; color:var(--ink-soft); font-size:15px; cursor:pointer; flex-shrink:0; }
+  #newNoteText{
+    width:100%;
+    min-height:70px;
+    border:1.5px solid var(--line);
+    border-radius:14px;
+    padding:10px 12px;
+    font-family:inherit;
+    font-size:13.5px;
+    background:var(--bg-1);
+    resize:vertical;
+  }
+
+  /* ---------- Trophy showcase ---------- */
+  .trophy-open-btn{
+    margin-inline-start:auto;
+    background:var(--orange-1);
+    border:1px solid var(--orange-2);
+    border-radius:11px;
+    font-size:11px;
+    font-weight:700;
+    color:var(--orange-ink);
+    padding:5px 10px;
+    cursor:pointer;
+    font-family:inherit;
+  }
+  .modal-overlay{
+    position:fixed; inset:0;
+    background:rgba(61,51,80,0.6);
+    display:none;
+    align-items:center; justify-content:center;
+    z-index:55;
+    padding:20px;
+  }
+  .modal-overlay.show{ display:flex; }
+  .modal-box{
+    background:var(--card-solid);
+    background:color-mix(in srgb, var(--card-solid) 88%, transparent);
+    backdrop-filter:var(--glass-blur);
+    -webkit-backdrop-filter:var(--glass-blur);
+    border-radius:22px;
+    padding:22px 20px;
+    width:100%; max-width:340px;
+    box-shadow:var(--shadow-plush);
+    text-align:center;
+    border:1px solid var(--line);
+  }
+  .modal-box h3{ margin:0 0 14px; color:var(--lilac-ink); font-size:16px; }
+  .trophy-shelf-row{
+    display:flex; align-items:center; gap:10px;
+    background:var(--bg-1);
+    border-radius:14px;
+    padding:10px 12px;
+    margin-bottom:8px;
+  }
+  .trophy-shelf-row .tier-emoji{ font-size:22px; }
+  .trophy-shelf-row .tier-info{ flex:1; text-align:right; }
+  .trophy-shelf-row .tier-name{ font-size:12.5px; font-weight:800; color:var(--ink); }
+  .trophy-shelf-row .tier-count{ font-size:11px; color:var(--ink-soft); font-weight:600; }
+  .modal-close-btn{
+    margin-top:6px;
+    width:100%;
+    border:none;
+    background:var(--lilac-deep);
+    color:#fff;
+    font-family:inherit;
+    font-weight:800;
+    padding:11px;
+    border-radius:14px;
+    font-size:13.5px;
+    cursor:pointer;
+  }
+
+  /* ---------- Award ceremony ---------- */
+  .ceremony-overlay{
+    position:fixed; inset:0;
+    background:rgba(20,14,32,0.82);
+    display:none;
+    align-items:center; justify-content:center;
+    z-index:60;
+    overflow:hidden;
+  }
+  .ceremony-overlay.show{ display:flex; }
+  .ceremony-box{
+    text-align:center;
+    animation: pop-in .5s cubic-bezier(.34,1.56,.64,1);
+    padding:20px;
+  }
+  .ceremony-box .big-cup{ font-size:70px; display:block; margin-bottom:10px; filter:drop-shadow(0 8px 14px rgba(0,0,0,.4)); }
+  .ceremony-box .ceremony-title{ color:#fff; font-size:20px; font-weight:800; margin-bottom:6px; }
+  .ceremony-box .ceremony-desc{ color:#e8def5; font-size:13px; font-weight:600; max-width:260px; margin:0 auto 18px; line-height:1.8; }
+  .ceremony-box button{
+    border:none;
+    background:linear-gradient(135deg, var(--orange-2), var(--orange-deep));
+    color:var(--orange-ink);
+    font-family:inherit;
+    font-weight:800;
+    padding:11px 26px;
+    border-radius:15px;
+    font-size:13.5px;
+    cursor:pointer;
+  }
+  .ceremony-confetti-piece{
+    position:absolute;
+    top:-20px;
+    width:8px;height:14px;
+    animation: ceremony-fall linear forwards;
+  }
+  @keyframes ceremony-fall{
+    to{ transform: translateY(115vh) rotate(540deg); opacity:0.3; }
+  }
+
+  /* ---------- Auto dark mode (after 8pm) ---------- */
+  body.dark-mode{
+    background:
+      radial-gradient(2px 2px at 20% 20%, rgba(255,255,255,0.6) 50%, transparent 50%),
+      radial-gradient(2px 2px at 60% 10%, rgba(255,255,255,0.5) 50%, transparent 50%),
+      radial-gradient(1.5px 1.5px at 80% 30%, rgba(255,255,255,0.5) 50%, transparent 50%),
+      radial-gradient(2px 2px at 35% 45%, rgba(255,255,255,0.4) 50%, transparent 50%),
+      radial-gradient(1.5px 1.5px at 90% 60%, rgba(255,255,255,0.45) 50%, transparent 50%),
+      linear-gradient(180deg, #1c1633 0%, #14102a 100%);
+    background-attachment:fixed;
+  }
+  body.dark-mode{ --bg-1:#241d3d; --bg-2:#1c1633; --card:#2a2246; --line:#3c3260;
+    --ink:#ece6f9; --ink-soft:#b7abd8; --lilac-ink:#d9c9f7;
+    --orange-ink:#ffcf9e;
+  }
+  body.dark-mode .icon-btn, body.dark-mode .todo-item, body.dark-mode .alarm-item,
+  body.dark-mode #newTodoText, body.dark-mode #newAlarmTime, body.dark-mode #newAlarmLabel,
+  body.dark-mode #newTodoTime, body.dark-mode #newTimerMinutes, body.dark-mode #newTimerLabel,
+  body.dark-mode #newNoteText, body.dark-mode .mood-btn, body.dark-mode .emoji-picker button,
+  body.dark-mode .edit-row input{
+    background:var(--bg-1); color:var(--ink);
+  }
+  body.dark-mode .mochi-stage{ background:linear-gradient(180deg, transparent 0%, #241d3d 26%, #241d3d 100%); }
+  body.dark-mode .bottom-nav{ background:var(--card); }
+
   ::selection{background:var(--orange-2);}
+  .bi{ vertical-align:-0.125em; }
+</style>
 </style>
 </head>
 <body>
@@ -815,22 +1121,22 @@
 
   <header>
     <div class="top-row">
-      <div class="icon-btn">☰</div>
+      <div class="icon-btn"><i class="bi bi-list"></i></div>
       <div class="slogan">🌱 پیشرفت‌های بزرگ، با قدم‌های کوچیک</div>
-      <div class="icon-btn" id="bellBtn">🔔</div>
+      <div class="icon-btn" id="bellBtn"><i class="bi bi-bell-fill"></i></div>
     </div>
-    <div class="date-row" id="dateRow">📅 …</div>
+    <div class="date-row" id="dateRow"><i class="bi bi-calendar-week-fill"></i> …</div>
 
     <div class="stats-row">
       <div class="stat-card points">
-        <div class="stat-icon">⭐</div>
+        <div class="stat-icon"><i class="bi bi-star-fill"></i></div>
         <div>
           <div class="stat-label">امتیاز من</div>
           <div class="stat-value" id="pointsValue">۰</div>
         </div>
       </div>
       <div class="stat-card streak">
-        <div class="stat-icon">🔥</div>
+        <div class="stat-icon"><i class="bi bi-fire"></i></div>
         <div>
           <div class="stat-label">روند من</div>
           <div class="stat-value" id="streakValue">۰ روز</div>
@@ -851,7 +1157,7 @@
 
     <!-- Week tracker -->
     <section class="card">
-      <h2><span class="icon-dot">📅</span> پیشرفت هفتگی</h2>
+      <h2><span class="icon-dot"><i class="bi bi-calendar-week-fill"></i></span> پیشرفت هفتگی<button class="trophy-open-btn" id="openTrophyBtn"><i class="bi bi-trophy-fill"></i> جوایز من</button></h2>
       <div class="week-row" id="weekRow"></div>
       <button class="finish-day-btn" id="finishDayBtn">ثبت پیشرفت امروز</button>
       <div class="trophy-banner" id="trophyBanner">
@@ -862,7 +1168,7 @@
 
     <!-- Todo list -->
     <section class="card">
-      <h2><span class="icon-dot">✅</span> کارهای امروز</h2>
+      <h2><span class="icon-dot"><i class="bi bi-check2-square"></i></span> کارهای امروز</h2>
       <div id="todoList"></div>
       <div id="emptyHint" class="empty-hint">هنوز هدفی اضافه نشده — یکی اضافه کن!</div>
 
@@ -871,18 +1177,29 @@
         <input type="text" id="newTodoText" placeholder="مثلاً: ورزش" />
         <input type="time" id="newTodoTime" />
       </div>
-      <button class="add-btn" id="addTodoBtn">+ افزودن هدف</button>
+      <button class="add-btn" id="addTodoBtn"><i class="bi bi-plus-lg"></i> افزودن هدف</button>
+    </section>
+
+    <!-- Mood tracker -->
+    <section class="card">
+      <h2><span class="icon-dot"><i class="bi bi-emoji-smile"></i></span> امروز چه حسی داری؟</h2>
+      <div class="mood-row" id="moodRow">
+        <button class="mood-btn" data-mood="happy"><span class="mood-emoji"><i class="bi bi-emoji-laughing"></i></span>خوشحال</button>
+        <button class="mood-btn" data-mood="tired"><span class="mood-emoji"><i class="bi bi-moon-stars-fill"></i></span>خسته</button>
+        <button class="mood-btn" data-mood="calm"><span class="mood-emoji"><i class="bi bi-emoji-neutral"></i></span>آروم</button>
+        <button class="mood-btn" data-mood="energetic"><span class="mood-emoji"><i class="bi bi-lightning-charge-fill"></i></span>پرانرژی</button>
+      </div>
     </section>
 
     <!-- Alarms -->
     <section class="card">
-      <h2><span class="icon-dot">⏰</span> آلارم‌ها</h2>
+      <h2><span class="icon-dot"><i class="bi bi-alarm-fill"></i></span> آلارم‌ها</h2>
       <div id="alarmList"></div>
       <div class="add-alarm-row">
         <input type="time" id="newAlarmTime" />
         <input type="text" id="newAlarmLabel" placeholder="یادداشت (اختیاری)" />
       </div>
-      <button class="add-btn" id="addAlarmBtn">+ افزودن آلارم</button>
+      <button class="add-btn" id="addAlarmBtn"><i class="bi bi-plus-lg"></i> افزودن آلارم</button>
       <div class="alarm-note">
         این آلارم وقتی برنامه باز و تب فعال باشد به‌صدا در می‌آید. روی گوشی‌های شیائومی، برای اطمینان کامل، «مدیریت باتری» و «اجرا در پس‌زمینه» را برای مرورگر فعال کن.
       </div>
@@ -890,14 +1207,22 @@
 
     <!-- Timers -->
     <section class="card">
-      <h2><span class="icon-dot">⏱️</span> تایمرها</h2>
+      <h2><span class="icon-dot"><i class="bi bi-stopwatch-fill"></i></span> تایمرها</h2>
       <div id="timerList"></div>
       <div class="add-alarm-row">
         <input type="number" id="newTimerMinutes" min="1" placeholder="دقیقه" style="width:90px;border:1.5px solid var(--line);border-radius:13px;padding:10px 8px;font-family:inherit;font-size:13.5px;background:var(--bg-1);" />
         <input type="text" id="newTimerLabel" placeholder="برای چی؟ (اختیاری)" />
       </div>
-      <button class="add-btn" id="addTimerBtn">+ افزودن تایمر</button>
+      <button class="add-btn" id="addTimerBtn"><i class="bi bi-plus-lg"></i> افزودن تایمر</button>
       <div class="alarm-note">با زدن ⏱️+ جلوی هر تایمر، مستقیم تایمر خودِ گوشی (اپ ساعت) با همون مدت شروع می‌شود.</div>
+    </section>
+
+    <!-- Notes -->
+    <section class="card">
+      <h2><span class="icon-dot"><i class="bi bi-journal-text"></i></span> یادداشت‌ها</h2>
+      <div id="noteList"></div>
+      <textarea id="newNoteText" placeholder="هرچی دوست داری یادداشت کن..."></textarea>
+      <button class="add-btn" id="addNoteBtn"><i class="bi bi-plus-lg"></i> ذخیره یادداشت</button>
     </section>
 
   </main>
@@ -909,133 +1234,14 @@
     <div class="mochi-ground"></div>
     <div class="mochi-path"></div>
     <div class="mochi-click-zone" id="mochiClickZone">
-      <div class="tap-hint">روی موچی بزن 🐇</div>
+      <div class="tap-hint">بزن: تغییر حالت — نگه‌دار: صحبت با موچی 🎙️</div>
+      <div class="speech-bubble" id="speechBubble"></div>
       <div class="mochi-shadow"></div>
       <div class="mochi-svg-wrap" id="mochiWrap">
-
-        <!-- ===== scene props (behind / around mochi) ===== -->
-
-        <!-- bed + blanket (state 1 & 8) -->
-        <svg class="scene-prop hidden-prop" id="prop-bed" width="150" height="90" viewBox="0 0 150 90" style="left:-10px; bottom:0;">
-          <rect x="5" y="45" width="140" height="30" rx="10" fill="#c9b28a"/>
-          <rect x="0" y="35" width="150" height="20" rx="10" fill="#dcd0f7"/>
-          <rect x="10" y="20" width="34" height="20" rx="8" fill="#f5f2fd"/>
-        </svg>
-
-        <!-- desk + book (state 2) -->
-        <svg class="scene-prop hidden-prop" id="prop-desk" width="140" height="70" viewBox="0 0 140 70" style="left:5px; bottom:0;">
-          <rect x="20" y="40" width="100" height="10" fill="#c9b28a"/>
-          <rect x="26" y="50" width="8" height="18" fill="#b39b74"/>
-          <rect x="106" y="50" width="8" height="18" fill="#b39b74"/>
-          <path d="M50 30 L70 24 L90 30 L90 40 L70 34 L50 40 Z" fill="#ffb877"/>
-          <path d="M50 30 L70 24 L70 34 L50 40 Z" fill="#fff" opacity="0.5"/>
-        </svg>
-
-        <!-- breakfast bowl (state 3) -->
-        <svg class="scene-prop hidden-prop" id="prop-breakfast" width="120" height="60" viewBox="0 0 120 60" style="left:15px; bottom:0;">
-          <ellipse cx="60" cy="45" rx="34" ry="12" fill="#fff" stroke="#e6def7" stroke-width="2"/>
-          <circle cx="50" cy="38" r="9" fill="#ffcf7a"/>
-          <circle cx="68" cy="36" r="7" fill="#ff9f5a"/>
-          <rect x="90" y="28" width="14" height="18" rx="4" fill="#dcd0f7"/>
-        </svg>
-
-        <!-- lunch plate (state 4) -->
-        <svg class="scene-prop hidden-prop" id="prop-lunch" width="130" height="60" viewBox="0 0 130 60" style="left:5px; bottom:0;">
-          <ellipse cx="65" cy="46" rx="42" ry="13" fill="#fff" stroke="#e6def7" stroke-width="2"/>
-          <ellipse cx="50" cy="40" rx="12" ry="7" fill="#ffcf7a"/>
-          <circle cx="72" cy="38" r="8" fill="#8fc766"/>
-          <circle cx="84" cy="42" r="6" fill="#ff9f5a"/>
-        </svg>
-
-        <!-- Loafi the dog + house arch (state 6) -->
-        <svg class="scene-prop hidden-prop" id="prop-loafi" width="180" height="110" viewBox="0 0 180 110" style="left:-30px; bottom:0;">
-          <path d="M10 60 Q90 -10 170 60" fill="none" stroke="#dcd0f7" stroke-width="10" stroke-linecap="round" opacity="0.5"/>
-          <ellipse cx="35" cy="90" rx="28" ry="18" fill="#c99a63"/>
-          <circle cx="18" cy="70" r="16" fill="#c99a63"/>
-          <ellipse cx="10" cy="62" rx="6" ry="10" fill="#a97c46" transform="rotate(-20 10 62)"/>
-          <circle cx="13" cy="68" r="2.4" fill="#3a2e1a"/>
-          <circle cx="24" cy="68" r="2.4" fill="#3a2e1a"/>
-          <ellipse cx="18" cy="76" rx="4" ry="2.6" fill="#3a2e1a"/>
-          <ellipse cx="55" cy="98" rx="8" ry="4" fill="#a97c46"/>
-        </svg>
-
-        <!-- dinner table + moon (state 7) -->
-        <svg class="scene-prop hidden-prop" id="prop-dinner" width="140" height="80" viewBox="0 0 140 80" style="left:0; bottom:0;">
-          <circle cx="120" cy="14" r="9" fill="#ffe3c9"/>
-          <rect x="20" y="46" width="100" height="9" fill="#c9b28a"/>
-          <rect x="26" y="55" width="7" height="16" fill="#b39b74"/>
-          <rect x="107" y="55" width="7" height="16" fill="#b39b74"/>
-          <ellipse cx="70" cy="40" rx="26" ry="9" fill="#fff" stroke="#e6def7" stroke-width="2"/>
-          <circle cx="65" cy="36" r="6" fill="#ff9f5a"/>
-          <circle cx="78" cy="35" r="5" fill="#ffcf7a"/>
-        </svg>
-
-        <!-- ===== Mochi the bunny ===== -->
-        <svg id="mochiSvg" width="130" height="150" viewBox="0 0 130 150">
-          <defs>
-            <radialGradient id="bodyShade" cx="35%" cy="30%" r="75%">
-              <stop offset="0%" stop-color="#ffffff"/>
-              <stop offset="100%" stop-color="#f4eefe"/>
-            </radialGradient>
-          </defs>
-          <g id="mochiBodyGroup" class="mochi-body-group">
-            <!-- tail -->
-            <circle cx="108" cy="112" r="10" fill="#f7f4fc"/>
-
-            <!-- body -->
-            <ellipse cx="65" cy="105" rx="48" ry="38" fill="url(#bodyShade)" stroke="#ece6f9" stroke-width="2"/>
-            <ellipse cx="52" cy="92" rx="14" ry="9" fill="#ffffff" opacity="0.6"/>
-
-            <!-- paws -->
-            <ellipse cx="38" cy="138" rx="12" ry="8" fill="#ffffff" stroke="#ece6f9" stroke-width="2"/>
-            <ellipse cx="92" cy="138" rx="12" ry="8" fill="#ffffff" stroke="#ece6f9" stroke-width="2"/>
-            <ellipse cx="36" cy="140" rx="4" ry="2" fill="#ffd9c9" opacity="0.7"/>
-            <ellipse cx="90" cy="140" rx="4" ry="2" fill="#ffd9c9" opacity="0.7"/>
-
-            <!-- head -->
-            <circle cx="65" cy="62" r="42" fill="url(#bodyShade)" stroke="#ece6f9" stroke-width="2"/>
-
-            <!-- short ears -->
-            <ellipse cx="38" cy="24" rx="12" ry="16" fill="#ffffff" stroke="#ece6f9" stroke-width="2"/>
-            <ellipse cx="92" cy="24" rx="12" ry="16" fill="#ffffff" stroke="#ece6f9" stroke-width="2"/>
-            <ellipse cx="38" cy="26" rx="6" ry="9" fill="#ffd9c9"/>
-            <ellipse cx="92" cy="26" rx="6" ry="9" fill="#ffd9c9"/>
-
-            <!-- cheeks -->
-            <circle cx="35" cy="70" r="9" fill="#ffcda3"/>
-            <circle cx="95" cy="70" r="9" fill="#ffcda3"/>
-
-            <!-- mini arms -->
-            <ellipse cx="24" cy="100" rx="9" ry="7" fill="#ffffff" stroke="#ece6f9" stroke-width="2"/>
-            <ellipse cx="106" cy="100" rx="9" ry="7" fill="#ffffff" stroke="#ece6f9" stroke-width="2"/>
-
-            <!-- eyes: open state -->
-            <g id="eyesOpen">
-              <circle cx="52" cy="60" r="7" fill="#4a4458"/>
-              <circle cx="78" cy="60" r="7" fill="#4a4458"/>
-              <circle cx="54.5" cy="57.5" r="2.2" fill="#fff"/>
-              <circle cx="80.5" cy="57.5" r="2.2" fill="#fff"/>
-              <ellipse cx="45" cy="68" rx="5" ry="2.6" fill="#ffb8a3" opacity="0.55"/>
-              <ellipse cx="85" cy="68" rx="5" ry="2.6" fill="#ffb8a3" opacity="0.55"/>
-            </g>
-            <!-- eyes: closed state -->
-            <g id="eyesClosed" style="display:none;">
-              <path d="M45 60 Q52 65 59 60" stroke="#4a4458" stroke-width="3" fill="none" stroke-linecap="round"/>
-              <path d="M71 60 Q78 65 85 60" stroke="#4a4458" stroke-width="3" fill="none" stroke-linecap="round"/>
-            </g>
-
-            <!-- nose + mouth -->
-            <ellipse cx="65" cy="72" rx="3.4" ry="2.6" fill="#ffb877"/>
-            <path d="M65 75 Q65 79 60 80 M65 75 Q65 79 70 80" stroke="#4a4458" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-          </g>
-
-          <!-- blanket for sleeping states, drawn above body -->
-          <g id="blanketGroup" style="display:none;">
-            <path d="M18 118 Q65 96 112 118 L112 140 Q65 150 18 140 Z" fill="#d9c9f5" stroke="#c3aef0" stroke-width="2"/>
-            <path d="M18 124 Q65 104 112 124" fill="none" stroke="#c3aef0" stroke-width="1.4" stroke-dasharray="3 4" opacity="0.7"/>
-          </g>
-        </svg>
-
+        <div class="mochi-photo-frame">
+          <img id="mochiImg" src="mochi-1.jpg" alt="موچی">
+        </div>
+        <div class="mic-indicator" id="micIndicator"><i class="bi bi-mic-fill"></i></div>
       </div>
     </div>
   </div>
@@ -1045,11 +1251,30 @@
 
 <!-- Bottom nav -->
 <div class="bottom-nav">
-  <button class="nav-item" id="navHome"><span class="nav-icon">🏠</span>خانه</button>
-  <button class="nav-item" id="navStats"><span class="nav-icon">📊</span>آمار</button>
-  <button class="nav-item center" id="navAdd"><span class="nav-icon">+</span></button>
-  <button class="nav-item" id="navSettings"><span class="nav-icon">⚙️</span>تنظیمات</button>
+  <button class="nav-item" id="navHome"><span class="nav-icon"><i class="bi bi-house-door-fill"></i></span>خانه</button>
+  <button class="nav-item" id="navStats"><span class="nav-icon"><i class="bi bi-bar-chart-fill"></i></span>آمار</button>
+  <button class="nav-item center" id="navAdd"><span class="nav-icon"><i class="bi bi-plus-lg"></i></span></button>
+  <button class="nav-item" id="navSettings"><span class="nav-icon"><i class="bi bi-gear-fill"></i></span>تنظیمات</button>
   <button class="nav-item" id="navMochi"><span class="nav-icon">🐇</span>موچی</button>
+</div>
+
+<!-- Trophy showcase modal -->
+<div class="modal-overlay" id="trophyModal">
+  <div class="modal-box">
+    <h3><i class="bi bi-trophy-fill"></i> جوایز من</h3>
+    <div id="trophyShelf"></div>
+    <button class="modal-close-btn" id="closeTrophyBtn">بستن</button>
+  </div>
+</div>
+
+<!-- Award ceremony -->
+<div class="ceremony-overlay" id="ceremonyOverlay">
+  <div class="ceremony-box">
+    <span class="big-cup" id="ceremonyCup">🏆</span>
+    <div class="ceremony-title" id="ceremonyTitle">جام هویجی طلایی!</div>
+    <div class="ceremony-desc" id="ceremonyDesc">یک هفته‌ی کامل و بی‌نقص!</div>
+    <button id="ceremonyCloseBtn">عالیه! 💜</button>
+  </div>
 </div>
 
 <!-- Alarm ringing overlay -->
@@ -1103,7 +1328,7 @@ function renderDate(){
   const now = new Date();
   const [jy, jm, jd] = toJalali(now.getFullYear(), now.getMonth()+1, now.getDate());
   const wd = weekFullLabels[todayPersianIndex()];
-  document.getElementById('dateRow').textContent = `📅 ${wd} ${toFa(jd)} ${jalaliMonths[jm-1]}`;
+  document.getElementById('dateRow').innerHTML = `<i class="bi bi-calendar-week-fill"></i> ${wd} ${toFa(jd)} ${jalaliMonths[jm-1]}`;
 }
 
 /* ================= State ================= */
@@ -1114,6 +1339,10 @@ let mochiState = 1; // 1..8
 let points = 0;
 let streak = 0;
 let timers = [];
+let notes = [];
+let todayMood = null;
+let trophyHistory = [];
+let customEmojis = [];
 let selectedEmoji = '🏋️‍♂️';
 const EMOJI_OPTIONS = ['🏋️‍♂️','📚','💧','🎨','🧹','🎵','🌿','🍎','💻','🧘'];
 const weekLabels = ['ش','ی','د','س','چ','پ','ج'];
@@ -1133,6 +1362,11 @@ async function init(){
   points = await loadJSON('points', 0);
   streak = await loadJSON('streak', 0);
   timers = await loadJSON('timers', []);
+  notes = await loadJSON('notes', []);
+  trophyHistory = await loadJSON('trophyHistory', []);
+  customEmojis = await loadJSON('customEmojis', []);
+  const moodKey = 'mood_' + new Date().toDateString();
+  todayMood = await loadJSON(moodKey, null);
 
   // each time the app is opened, Mochi moves on to the next scene automatically
   mochiState = mochiState >= 8 ? 1 : mochiState + 1;
@@ -1144,13 +1378,24 @@ async function init(){
   renderWeek();
   renderAlarms();
   renderTimers();
+  renderNotes();
+  renderMood();
   renderStats();
+  applyDarkMode();
+  setInterval(applyDarkMode, 5 * 60 * 1000);
   applyMochiState();
 
-  document.getElementById('mochiClickZone').addEventListener('click', onMochiTap);
+  initMochiInteraction();
   document.getElementById('addTodoBtn').addEventListener('click', addTodo);
   document.getElementById('addAlarmBtn').addEventListener('click', addAlarm);
   document.getElementById('addTimerBtn').addEventListener('click', addTimer);
+  document.getElementById('addNoteBtn').addEventListener('click', addNote);
+  document.querySelectorAll('.mood-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=> selectMood(btn.dataset.mood));
+  });
+  document.getElementById('openTrophyBtn').addEventListener('click', openTrophyModal);
+  document.getElementById('closeTrophyBtn').addEventListener('click', closeTrophyModal);
+  document.getElementById('ceremonyCloseBtn').addEventListener('click', hideCeremony);
   document.getElementById('finishDayBtn').addEventListener('click', finishDay);
   document.getElementById('dismissAlarmBtn').addEventListener('click', dismissAlarm);
 
@@ -1175,6 +1420,7 @@ function renderStats(){
   const pct = total ? Math.round((done/total)*100) : 0;
   document.getElementById('progressPct').textContent = '٪' + toFa(pct);
   document.getElementById('progressFill').style.width = pct + '%';
+  document.querySelector('.progress-track').classList.toggle('glow', pct === 100);
 }
 function id(){ return Math.random().toString(36).slice(2,10); }
 
@@ -1182,17 +1428,48 @@ function id(){ return Math.random().toString(36).slice(2,10); }
 function buildEmojiPicker(){
   const wrap = document.getElementById('emojiPicker');
   wrap.innerHTML = '';
-  EMOJI_OPTIONS.forEach(e=>{
+  const allEmojis = [...EMOJI_OPTIONS, ...customEmojis];
+  allEmojis.forEach(e=>{
     const b = document.createElement('button');
     b.textContent = e;
     if(e === selectedEmoji) b.classList.add('active');
     b.addEventListener('click', ()=>{
       selectedEmoji = e;
-      [...wrap.children].forEach(c=>c.classList.remove('active'));
+      wrap.querySelectorAll('button').forEach(c=>c.classList.remove('active'));
       b.classList.add('active');
     });
+    if(customEmojis.includes(e)){
+      b.title = 'نگه‌دار تا حذفش کنی';
+      b.addEventListener('contextmenu', (ev)=>{ ev.preventDefault(); removeCustomEmoji(e); });
+      let pressTimer;
+      b.addEventListener('touchstart', ()=>{ pressTimer = setTimeout(()=> removeCustomEmoji(e), 600); });
+      b.addEventListener('touchend', ()=> clearTimeout(pressTimer));
+    }
     wrap.appendChild(b);
   });
+  const addBtn = document.createElement('button');
+  addBtn.innerHTML = '<i class="bi bi-plus-lg"></i>';
+  addBtn.title = 'افزودن ایموجی جدید';
+  addBtn.addEventListener('click', addCustomEmoji);
+  wrap.appendChild(addBtn);
+}
+function addCustomEmoji(){
+  const val = prompt('یه ایموجی یا نماد وارد کن:');
+  if(!val) return;
+  const trimmed = val.trim().slice(0, 4);
+  if(!trimmed) return;
+  if(!customEmojis.includes(trimmed)){
+    customEmojis.push(trimmed);
+    saveJSON('customEmojis', customEmojis);
+  }
+  selectedEmoji = trimmed;
+  buildEmojiPicker();
+}
+function removeCustomEmoji(e){
+  customEmojis = customEmojis.filter(x=>x!==e);
+  saveJSON('customEmojis', customEmojis);
+  if(selectedEmoji === e) selectedEmoji = EMOJI_OPTIONS[0];
+  buildEmojiPicker();
 }
 
 let editingTodoId = null;
@@ -1213,13 +1490,14 @@ function renderTodos(){
     }
     const row = document.createElement('div');
     row.className = 'todo-item' + (t.checked ? ' checked' : '');
+    row.setAttribute('data-todo-id', t.id);
     row.innerHTML = `
-      <div class="todo-check">${t.checked ? '✓' : ''}</div>
+      <div class="todo-check">${t.checked ? '<i class="bi bi-check-lg"></i>' : ''}</div>
       <div class="todo-text">${t.emoji} ${escapeHtml(t.text)}</div>
       <div class="todo-time">${toFa(t.time || '--:--')}</div>
-      ${t.time ? '<button class="todo-edit phone-alarm-btn" title="آلارم گوشی برای این هدف">⏰+</button>' : ''}
-      <button class="todo-edit">✎</button>
-      <button class="todo-del">✕</button>
+      ${t.time ? '<button class="todo-edit phone-alarm-btn" title="آلارم گوشی برای این هدف"><i class="bi bi-alarm-fill"></i></button>' : ''}
+      <button class="todo-edit"><i class="bi bi-pencil-fill"></i></button>
+      <button class="todo-del"><i class="bi bi-x-lg"></i></button>
     `;
     row.querySelector('.todo-check').addEventListener('click', ()=> toggleTodo(t.id));
     if(t.time){
@@ -1247,7 +1525,7 @@ function buildTodoEditRow(t){
 
   const emojiWrap = document.createElement('div');
   emojiWrap.className = 'edit-emoji';
-  EMOJI_OPTIONS.forEach(e=>{
+  [...EMOJI_OPTIONS, ...customEmojis].forEach(e=>{
     const b = document.createElement('button');
     b.textContent = e;
     if(e === editEmojiChoice) b.classList.add('active');
@@ -1294,9 +1572,48 @@ function toggleTodo(tid){
     points = Math.max(0, points + (t.checked ? 10 : -10));
     saveJSON('todos', todos);
     saveJSON('points', points);
+    if(t.checked){
+      const row = document.querySelector(`[data-todo-id="${tid}"] .todo-check`);
+      if(row) spawnConfetti(row);
+      softPop();
+    }
     renderTodos();
     renderStats();
   }
+}
+function spawnConfetti(anchorEl){
+  const rect = anchorEl.getBoundingClientRect();
+  const colors = ['#ff9d52','#b28ee8','#79bb52','#ffcd9c','#8f6bc9'];
+  for(let i=0;i<10;i++){
+    const p = document.createElement('div');
+    p.className = 'confetti-piece';
+    const angle = Math.random() * Math.PI * 2;
+    const dist = 26 + Math.random()*26;
+    p.style.setProperty('--tx', `translateX(${Math.cos(angle)*dist}px)`);
+    p.style.setProperty('--ty', `translateY(${Math.sin(angle)*dist - 10}px)`);
+    p.style.setProperty('--rot', (Math.random()*360)+'deg');
+    p.style.background = colors[i % colors.length];
+    p.style.left = (rect.left + rect.width/2) + 'px';
+    p.style.top = (rect.top + rect.height/2) + 'px';
+    p.style.position = 'fixed';
+    document.body.appendChild(p);
+    setTimeout(()=> p.remove(), 750);
+  }
+}
+function softPop(){
+  try{
+    if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const t = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(660, t);
+    gain.gain.setValueAtTime(0.001, t);
+    gain.gain.exponentialRampToValueAtTime(0.08, t + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
+    osc.connect(gain).connect(audioCtx.destination);
+    osc.start(t); osc.stop(t + 0.1);
+  }catch(e){}
 }
 function deleteTodo(tid){
   todos = todos.filter(x=>x.id!==tid);
@@ -1333,7 +1650,7 @@ function renderWeek(){
     sprout.className = 'sprout';
     const dot = document.createElement('div');
     dot.className = 'week-dot' + (weekProgress[i] ? ' done' : '') + (i===todayIdx ? ' today' : '');
-    dot.textContent = weekProgress[i] ? '✓' : '';
+    dot.innerHTML = weekProgress[i] ? '<i class="bi bi-check-lg"></i>' : '';
     const span = document.createElement('span');
     span.textContent = label;
     col.appendChild(sprout);
@@ -1392,6 +1709,114 @@ function showWeeklyReward(count){
   points += tier.bonus;
   saveJSON('points', points);
   renderStats();
+
+  const tierKey = count >= 7 ? 'gold' : count >= 5 ? 'silver' : 'bronze';
+  trophyHistory.push({date: new Date().toISOString(), tier: tierKey, count});
+  saveJSON('trophyHistory', trophyHistory);
+  showCeremony(tier);
+}
+
+/* ================= Notes ================= */
+function renderNotes(){
+  const list = document.getElementById('noteList');
+  list.innerHTML = '';
+  notes.forEach(n=>{
+    const row = document.createElement('div');
+    row.className = 'note-item';
+    row.innerHTML = `<div class="note-text">${escapeHtml(n.text)}</div><button class="note-del"><i class="bi bi-x-lg"></i></button>`;
+    row.querySelector('.note-del').addEventListener('click', ()=>{
+      notes = notes.filter(x=>x.id!==n.id);
+      saveJSON('notes', notes);
+      renderNotes();
+    });
+    list.appendChild(row);
+  });
+}
+function addNote(){
+  const el = document.getElementById('newNoteText');
+  const text = el.value.trim();
+  if(!text) return;
+  notes.unshift({id:id(), text});
+  saveJSON('notes', notes);
+  el.value = '';
+  renderNotes();
+}
+
+/* ================= Mood tracker ================= */
+function renderMood(){
+  document.querySelectorAll('.mood-btn').forEach(btn=>{
+    btn.classList.toggle('selected', btn.dataset.mood === todayMood);
+  });
+}
+function selectMood(mood){
+  todayMood = mood;
+  const moodKey = 'mood_' + new Date().toDateString();
+  saveJSON(moodKey, todayMood);
+  renderMood();
+}
+
+/* ================= Trophy showcase ================= */
+function openTrophyModal(){
+  renderTrophyShelf();
+  document.getElementById('trophyModal').classList.add('show');
+}
+function closeTrophyModal(){
+  document.getElementById('trophyModal').classList.remove('show');
+}
+function renderTrophyShelf(){
+  const gold = trophyHistory.filter(h=>h.tier==='gold').length;
+  const silver = trophyHistory.filter(h=>h.tier==='silver').length;
+  const bronze = trophyHistory.filter(h=>h.tier==='bronze').length;
+  const rows = [
+    {emoji:'🏆🥕', name:'جام‌های طلایی', count: gold},
+    {emoji:'🥈🥕', name:'جام‌های نقره‌ای', count: silver},
+    {emoji:'🥉🥕', name:'جام‌های برنزی', count: bronze},
+  ];
+  const shelf = document.getElementById('trophyShelf');
+  shelf.innerHTML = rows.map(r => `
+    <div class="trophy-shelf-row">
+      <span class="tier-emoji" style="${r.count===0 ? 'filter:grayscale(1);opacity:.4;' : ''}">${r.emoji}</span>
+      <div class="tier-info">
+        <div class="tier-name">${r.name}</div>
+        <div class="tier-count">${toFa(r.count)} بار گرفتی</div>
+      </div>
+    </div>
+  `).join('') || '<div class="empty-hint">هنوز جایزه‌ای نگرفتی — یه هفته رو کامل کن!</div>';
+}
+
+/* ================= Award ceremony ================= */
+function showCeremony(tier){
+  document.getElementById('ceremonyCup').textContent = tier.emoji;
+  document.getElementById('ceremonyTitle').textContent = tier.title;
+  document.getElementById('ceremonyDesc').textContent = tier.desc;
+  const overlay = document.getElementById('ceremonyOverlay');
+  overlay.classList.add('show');
+  spawnCeremonyConfetti();
+  playChirp();
+}
+function hideCeremony(){
+  document.getElementById('ceremonyOverlay').classList.remove('show');
+}
+function spawnCeremonyConfetti(){
+  const overlay = document.getElementById('ceremonyOverlay');
+  const colors = ['#ff9d52','#b28ee8','#79bb52','#ffcd9c','#8f6bc9','#ffe3d6'];
+  for(let i=0;i<40;i++){
+    const p = document.createElement('div');
+    p.className = 'ceremony-confetti-piece';
+    p.style.left = Math.random()*100 + '%';
+    p.style.background = colors[i % colors.length];
+    p.style.animationDuration = (2 + Math.random()*1.5) + 's';
+    p.style.animationDelay = (Math.random()*0.6) + 's';
+    overlay.appendChild(p);
+    setTimeout(()=> p.remove(), 4000);
+  }
+}
+
+/* ================= Auto dark mode ================= */
+function applyDarkMode(){
+  const h = new Date().getHours();
+  const isNight = (h >= 20 || h < 6);
+  document.body.classList.toggle('dark-mode', isNight);
 }
 function flashHint(msg){
   const hint = document.getElementById('emptyHint');
@@ -1428,16 +1853,18 @@ function renderAlarms(){
         <input type="checkbox" ${a.enabled ? 'checked' : ''}>
         <span class="slider"></span>
       </label>
-      <button class="todo-edit phone-alarm-btn" title="افزودن به آلارم گوشی">⏰+</button>
-      <button class="todo-edit">✎</button>
-      <button class="todo-del">✕</button>
+      <button class="todo-edit phone-alarm-btn" title="افزودن به آلارم گوشی"><i class="bi bi-alarm-fill"></i></button>
+      <button class="todo-edit miui-alarm-btn" title="روش شیائومی (MIUI)"><i class="bi bi-phone-fill"></i></button>
+      <button class="todo-edit"><i class="bi bi-pencil-fill"></i></button>
+      <button class="todo-del"><i class="bi bi-x-lg"></i></button>
     `;
     row.querySelector('input[type="checkbox"]').addEventListener('change', (e)=>{
       a.enabled = e.target.checked;
       saveJSON('alarms', alarms);
     });
     row.querySelector('.phone-alarm-btn').addEventListener('click', ()=> addToPhoneAlarm(a));
-    row.querySelectorAll('.todo-edit')[1].addEventListener('click', ()=>{
+    row.querySelector('.miui-alarm-btn').addEventListener('click', ()=> addToPhoneAlarm(a, true));
+    row.querySelectorAll('.todo-edit')[2].addEventListener('click', ()=>{
       editingAlarmId = a.id; renderAlarms();
     });
     row.querySelector('.todo-del').addEventListener('click', ()=>{
@@ -1460,14 +1887,15 @@ function openIntentUrl(intentUrl){
     window.location.href = intentUrl;
   }
 }
-function addToPhoneAlarm(a){
+function addToPhoneAlarm(a, useMiuiPackage){
   const [hhStr, mmStr] = (a.time || '00:00').split(':');
   const hh = parseInt(hhStr, 10) || 0;
   const mm = parseInt(mmStr, 10) || 0;
   const safeLabel = encodeURIComponent(a.label || 'یادآوری پلنر مهرسانا');
   const ua = navigator.userAgent || '';
   if(/Android/i.test(ua)){
-    const intentUrl = `intent:#Intent;action=android.intent.action.SET_ALARM;i.android.intent.extra.alarm.HOUR=${hh};i.android.intent.extra.alarm.MINUTES=${mm};S.android.intent.extra.alarm.MESSAGE=${safeLabel};end`;
+    const pkg = useMiuiPackage ? 'package=com.android.deskclock;' : '';
+    const intentUrl = `intent:#Intent;action=android.intent.action.SET_ALARM;${pkg}i.android.intent.extra.alarm.HOUR=${hh};i.android.intent.extra.alarm.MINUTES=${mm};S.android.intent.extra.alarm.MESSAGE=${safeLabel};end`;
     openIntentUrl(intentUrl);
   } else {
     alert('این دکمه فقط روی اندروید (Chrome) کار می‌کند. روی آیفون، آلارم را دستی توی اپ ساعت اضافه کن: ' + toFa(a.time));
@@ -1547,16 +1975,18 @@ function playBeep(){
   try{
     if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     let t = audioCtx.currentTime;
-    for(let i=0;i<4;i++){
+    for(let i=0;i<2;i++){
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
       osc.type = 'sine';
-      osc.frequency.value = 880;
-      gain.gain.setValueAtTime(0.15, t);
+      osc.frequency.value = 700;
+      gain.gain.setValueAtTime(0.001, t);
+      gain.gain.exponentialRampToValueAtTime(0.06, t + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
       osc.connect(gain).connect(audioCtx.destination);
       osc.start(t);
-      osc.stop(t + 0.25);
-      t += 0.4;
+      osc.stop(t + 0.2);
+      t += 0.32;
     }
   }catch(e){}
 }
@@ -1575,8 +2005,8 @@ function renderTimers(){
     row.innerHTML = `
       <div class="alarm-time">${toFa(t.minutes)} د</div>
       <div class="alarm-label">${escapeHtml(t.label || '')}</div>
-      <button class="todo-edit phone-alarm-btn" title="شروع تایمر روی گوشی">⏱️+</button>
-      <button class="todo-del">✕</button>
+      <button class="todo-edit phone-alarm-btn" title="شروع تایمر روی گوشی"><i class="bi bi-stopwatch-fill"></i></button>
+      <button class="todo-del"><i class="bi bi-x-lg"></i></button>
     `;
     row.querySelector('.phone-alarm-btn').addEventListener('click', ()=> addToPhoneTimer(t));
     row.querySelector('.todo-del').addEventListener('click', ()=>{
@@ -1609,8 +2039,104 @@ function addToPhoneTimer(t){
   }
 }
 
+/* ================= Voice interaction ================= */
+let holdTimer = null;
+let isHolding = false;
+let recognition = null;
+let bubbleTimer = null;
+const HOLD_THRESHOLD = 350;
+
+function initMochiInteraction(){
+  const zone = document.getElementById('mochiClickZone');
+  zone.addEventListener('pointerdown', (e)=>{
+    isHolding = false;
+    holdTimer = setTimeout(()=>{
+      isHolding = true;
+      startListening();
+    }, HOLD_THRESHOLD);
+  });
+  zone.addEventListener('pointerup', ()=>{
+    clearTimeout(holdTimer);
+    if(isHolding){
+      stopListening();
+    } else {
+      onMochiTap();
+    }
+  });
+  zone.addEventListener('pointercancel', ()=>{
+    clearTimeout(holdTimer);
+    if(isHolding) stopListening();
+  });
+  zone.addEventListener('pointerleave', ()=>{
+    clearTimeout(holdTimer);
+    if(isHolding) stopListening();
+  });
+}
+
+function showBubble(text){
+  const el = document.getElementById('speechBubble');
+  el.textContent = text;
+  el.classList.add('show');
+  clearTimeout(bubbleTimer);
+  bubbleTimer = setTimeout(()=> el.classList.remove('show'), 4200);
+}
+
+function startListening(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){
+    showBubble('مرورگرت از صحبت‌کردن با موچی پشتیبانی نمی‌کنه 😅');
+    return;
+  }
+  document.getElementById('mochiWrap').classList.add('listening');
+  try{
+    recognition = new SR();
+    recognition.lang = 'fa-IR';
+    recognition.continuous = false;
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+    recognition.onresult = (event)=>{
+      const transcript = event.results[0][0].transcript;
+      handleVoiceInput(transcript);
+    };
+    recognition.onerror = ()=>{
+      document.getElementById('mochiWrap').classList.remove('listening');
+    };
+    recognition.onend = ()=>{
+      document.getElementById('mochiWrap').classList.remove('listening');
+    };
+    recognition.start();
+  }catch(e){
+    document.getElementById('mochiWrap').classList.remove('listening');
+  }
+}
+function stopListening(){
+  if(recognition){
+    try{ recognition.stop(); }catch(e){}
+  }
+  document.getElementById('mochiWrap').classList.remove('listening');
+}
+
+function handleVoiceInput(text){
+  const t = text.toLowerCase();
+  let reply = 'دوست دارم صداتو می‌شنوم مهرسانا جونم! 💜';
+  if(/سلام|درود/.test(t)) reply = 'سلام مهرسانا جونم! چه خوب اومدی سراغم 🌱';
+  else if(/خسته/.test(t)) reply = 'یکم استراحت کن، من همینجام کنارت 💜';
+  else if(/خواب/.test(t)) reply = 'شب بخیر، خواب‌های قشنگ ببینی 🌙';
+  else if(/ورزش/.test(t)) reply = 'بریم! یه هدف ورزشی برات توی لیست بذار';
+  else if(/گشنه|گرسنه/.test(t)) reply = 'وقت غذا خوردنه، نوش‌جان بهت!';
+  else if(/دوست دارم|عاشقتم/.test(t)) reply = 'منم عاشقتم مهرسانا! همیشه کنارتم 💜';
+  else if(/خوبی|چطوری/.test(t)) reply = 'من که همیشه خوبم! تو چطوری امروز؟';
+  else if(/ممنون|مرسی|مچکر/.test(t)) reply = 'خواهش می‌کنم! همیشه در خدمتم 🌱';
+  else if(/درس|مطالعه/.test(t)) reply = 'آفرین! منم میرم کنارت درس بخونم 📖';
+  showBubble(reply);
+  playChirp();
+}
+
 /* ================= Mochi cycle ================= */
-const PROP_IDS = ['prop-bed','prop-desk','prop-breakfast','prop-lunch','prop-loafi','prop-dinner'];
+const MOCHI_IMAGES = {
+  1: 'mochi-1.jpg', 2: 'mochi-2.jpg', 3: 'mochi-3.jpg', 4: 'mochi-4.jpg',
+  5: 'mochi-5.jpg', 6: 'mochi-6.jpg', 7: 'mochi-7.jpg', 8: 'mochi-8.jpg'
+};
 
 function onMochiTap(){
   mochiState = mochiState >= 8 ? 1 : mochiState + 1;
@@ -1638,46 +2164,19 @@ function playChirp(){
 
 function applyMochiState(){
   const wrap = document.getElementById('mochiWrap');
-  const eyesOpen = document.getElementById('eyesOpen');
-  const eyesClosed = document.getElementById('eyesClosed');
-  const blanket = document.getElementById('blanketGroup');
+  const img = document.getElementById('mochiImg');
 
-  PROP_IDS.forEach(pid => document.getElementById(pid).classList.add('hidden-prop'));
   wrap.classList.remove('walking');
-  eyesOpen.style.display = 'inline';
-  eyesClosed.style.display = 'none';
-  blanket.style.display = 'none';
   wrap.style.left = '50%';
   wrap.style.transform = 'translateX(-50%)';
+  img.classList.toggle('evening-tint', mochiState === 7);
+  img.src = MOCHI_IMAGES[mochiState];
 
-  switch(mochiState){
-    case 1: // sleeping in bed
-    case 8:
-      show('prop-bed'); eyesClosed.style.display='inline'; eyesOpen.style.display='none';
-      blanket.style.display='inline';
-      break;
-    case 2: // studying
-      show('prop-desk');
-      break;
-    case 3: // breakfast
-      show('prop-breakfast');
-      break;
-    case 4: // lunch
-      show('prop-lunch');
-      break;
-    case 5: // walking
-      wrap.classList.add('walking');
-      startWalkLoop();
-      break;
-    case 6: // at Loafi's
-      show('prop-loafi');
-      break;
-    case 7: // dinner
-      show('prop-dinner');
-      break;
+  if(mochiState === 5){
+    wrap.classList.add('walking');
+    startWalkLoop();
   }
 }
-function show(pid){ document.getElementById(pid).classList.remove('hidden-prop'); }
 
 let walkTimer = null;
 function startWalkLoop(){
@@ -1706,4 +2205,3 @@ if ('serviceWorker' in navigator) {
 </script>
 </body>
 </html>
-
