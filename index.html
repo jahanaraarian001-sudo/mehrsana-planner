@@ -1,0 +1,1670 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>پلنر مهرسانا 🌱</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#b28ee8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="پلنر مهرسانا">
+<style>
+  :root{
+    --bg-1:#f6f1fc;
+    --bg-2:#e9defa;
+    --lilac-deep:#b28ee8;
+    --lilac-deeper:#8f6bc9;
+    --lilac-ink:#463868;
+    --orange-1:#ffedd9;
+    --orange-2:#ffcd9c;
+    --orange-deep:#ff9d52;
+    --orange-ink:#8a4a1c;
+    --ink:#3d3350;
+    --ink-soft:#8477a1;
+    --card:#fffcf9;
+    --line:#ece0f9;
+    --stitch:#cbb3ec;
+    --success:#cdeab2;
+    --success-deep:#79bb52;
+    --shadow-plush: 0 16px 32px -16px rgba(70,56,104,0.32), 0 3px 10px -3px rgba(70,56,104,0.14);
+    --shadow-soft: 0 8px 18px -10px rgba(70,56,104,0.22);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:'Vazirmatn', Tahoma, sans-serif;
+    background:
+      radial-gradient(900px 500px at 15% -8%, var(--orange-1) 0%, transparent 55%),
+      radial-gradient(700px 500px at 100% 0%, #f9e9ff 0%, transparent 50%),
+      linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 100%);
+    background-attachment:fixed;
+    color:var(--ink);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+  }
+  .app{
+    width:100%;
+    max-width:460px;
+    min-height:100vh;
+    padding:20px 16px 0;
+    display:flex;
+    flex-direction:column;
+    position:relative;
+  }
+
+  /* ---------- Header / top bar ---------- */
+  header{
+    padding:6px 2px 16px;
+    position:relative;
+    animation: rise-in .5s ease both;
+  }
+  .top-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:10px;
+  }
+  .icon-btn{
+    width:38px;height:38px;
+    border-radius:13px;
+    background:var(--card);
+    border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;
+    font-size:16px;
+    box-shadow:var(--shadow-soft);
+    cursor:pointer;
+    flex-shrink:0;
+  }
+  .slogan{
+    font-size:14.5px;
+    font-weight:800;
+    color:var(--lilac-ink);
+    letter-spacing:0.1px;
+    line-height:1.5;
+    text-align:center;
+    flex:1;
+    padding:0 8px;
+  }
+  .date-row{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    font-size:12px;
+    font-weight:700;
+    color:var(--ink-soft);
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:6px 14px;
+    width:fit-content;
+    margin:0 auto 14px;
+    box-shadow:var(--shadow-soft);
+  }
+  .stats-row{
+    display:flex;
+    gap:10px;
+    margin-bottom:14px;
+  }
+  .stat-card{
+    flex:1;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:10px 12px;
+    box-shadow:var(--shadow-soft);
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .stat-card .stat-icon{
+    width:30px;height:30px;
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:14px;
+    flex-shrink:0;
+  }
+  .stat-card.points .stat-icon{ background:var(--orange-1); }
+  .stat-card.streak .stat-icon{ background:#ffe3d6; }
+  .stat-card .stat-label{ font-size:10.5px; color:var(--ink-soft); font-weight:700; }
+  .stat-card .stat-value{ font-size:15px; color:var(--ink); font-weight:800; }
+  .overall-progress{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:12px 14px;
+    box-shadow:var(--shadow-soft);
+  }
+  .overall-progress .row-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:8px;
+    font-size:12.5px;
+    font-weight:700;
+    color:var(--lilac-ink);
+  }
+  .overall-progress .row-top .pct{ color:var(--orange-deep); font-weight:800; }
+  .progress-track{
+    height:9px;
+    background:var(--bg-1);
+    border-radius:99px;
+    overflow:hidden;
+  }
+  .progress-fill{
+    height:100%;
+    background:linear-gradient(90deg, var(--orange-deep), var(--orange-2));
+    border-radius:99px;
+    transition:width .5s cubic-bezier(.34,1.2,.64,1);
+  }
+
+  /* ---------- Bottom nav ---------- */
+  .bottom-nav{
+    position:fixed;
+    bottom:0; left:0; right:0;
+    max-width:460px;
+    margin:0 auto;
+    height:62px;
+    background:var(--card);
+    border-top:1px solid var(--line);
+    display:flex;
+    align-items:center;
+    justify-content:space-around;
+    z-index:41;
+    box-shadow:0 -8px 18px -12px rgba(70,56,104,0.28);
+  }
+  .nav-item{
+    background:none;border:none;
+    display:flex;flex-direction:column;align-items:center;gap:3px;
+    font-family:inherit;
+    color:var(--ink-soft);
+    font-size:10px;
+    font-weight:700;
+    cursor:pointer;
+    padding:4px 6px;
+  }
+  .nav-item .nav-icon{ font-size:18px; }
+  .nav-item.center{
+    position:relative;
+    top:-16px;
+  }
+  .nav-item.center .nav-icon{
+    width:46px;height:46px;
+    border-radius:50%;
+    background:linear-gradient(135deg, var(--orange-2), var(--orange-deep));
+    color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-size:22px;
+    box-shadow:0 8px 16px -6px rgba(255,157,82,0.7);
+  }
+  .nav-item:active{ transform:scale(0.94); }
+
+  /* ---------- Cards (stitched patch look) ---------- */
+  .card{
+    background:var(--card);
+    border-radius:24px;
+    box-shadow:var(--shadow-plush);
+    padding:18px;
+    margin-bottom:16px;
+    position:relative;
+    border:1px solid var(--line);
+    animation: rise-in .5s ease both;
+  }
+  .card::before{
+    content:"";
+    position:absolute;
+    inset:7px;
+    border-radius:18px;
+    border:1.5px dashed var(--stitch);
+    opacity:.55;
+    pointer-events:none;
+  }
+  .card:nth-of-type(1){ animation-delay:.05s; }
+  .card:nth-of-type(2){ animation-delay:.12s; }
+  .card:nth-of-type(3){ animation-delay:.19s; }
+  @keyframes rise-in{
+    from{ opacity:0; transform:translateY(10px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+  .card h2{
+    margin:0 0 14px;
+    font-size:15px;
+    font-weight:800;
+    color:var(--lilac-ink);
+    display:flex;
+    align-items:center;
+    gap:7px;
+    position:relative;
+    z-index:1;
+  }
+  .card h2 .icon-dot{
+    width:26px;height:26px;
+    border-radius:50%;
+    background:linear-gradient(135deg, var(--orange-1), var(--orange-2));
+    display:flex;align-items:center;justify-content:center;
+    font-size:13px;
+    flex-shrink:0;
+  }
+  .card > *:not(h2){ position:relative; z-index:1; }
+
+  main{
+    flex:1;
+    padding-bottom:284px;
+  }
+
+  /* ---------- Week tracker ---------- */
+  .week-row{
+    display:flex;
+    justify-content:space-between;
+    gap:4px;
+    margin-bottom:14px;
+    padding-top:6px;
+  }
+  .week-day{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:7px;
+    position:relative;
+  }
+  .week-day span{
+    font-size:11px;
+    color:var(--ink-soft);
+    font-weight:700;
+  }
+  .sprout{
+    width:14px;height:16px;
+    position:relative;
+    transform:scale(0);
+    transition: transform .4s cubic-bezier(.34,1.56,.64,1);
+  }
+  .week-day.done .sprout{ transform:scale(1); }
+  .sprout::before, .sprout::after{
+    content:"";
+    position:absolute;
+    bottom:2px;
+    width:9px;height:7px;
+    background:var(--success-deep);
+    border-radius:100% 10% 100% 10%;
+  }
+  .sprout::before{ left:-2px; transform:rotate(-15deg); }
+  .sprout::after{ right:-2px; transform:rotate(15deg) scaleX(-1); border-radius:100% 10% 100% 10%; }
+  .week-dot{
+    width:27px;height:27px;
+    border-radius:50%;
+    background:#fff;
+    border:2.5px solid var(--line);
+    transition:all .3s ease;
+    display:flex;align-items:center;justify-content:center;
+    font-size:12px;
+  }
+  .week-dot.done{
+    background:var(--success);
+    border-color:var(--success-deep);
+  }
+  .week-dot.today{
+    box-shadow:0 0 0 3px var(--orange-2);
+  }
+  .finish-day-btn{
+    width:100%;
+    border:none;
+    background:linear-gradient(135deg, var(--orange-2), var(--orange-deep));
+    color:var(--orange-ink);
+    font-family:inherit;
+    font-weight:800;
+    font-size:13.5px;
+    padding:12px;
+    border-radius:16px;
+    cursor:pointer;
+    transition:transform .15s ease, box-shadow .2s ease;
+    box-shadow:0 8px 16px -8px rgba(255,157,82,0.6);
+  }
+  .finish-day-btn:active{transform:scale(0.96);}
+  .trophy-banner{
+    display:none;
+    margin-top:14px;
+    background:linear-gradient(135deg, var(--orange-1), var(--orange-2));
+    border-radius:18px;
+    padding:14px;
+    text-align:center;
+    font-weight:800;
+    color:var(--orange-ink);
+    font-size:13.5px;
+    animation: pop-in .45s cubic-bezier(.34,1.56,.64,1);
+    border:1.5px dashed var(--orange-deep);
+  }
+  .trophy-banner.show{display:block;}
+  .trophy-banner .cup{font-size:32px;display:block;margin-bottom:6px; filter:drop-shadow(0 4px 6px rgba(138,74,28,.25));}
+  @keyframes pop-in{
+    0%{transform:scale(0.5) rotate(-6deg);opacity:0;}
+    70%{transform:scale(1.1) rotate(3deg);opacity:1;}
+    100%{transform:scale(1) rotate(0);}
+  }
+
+  /* ---------- Todo list ---------- */
+  .todo-item{
+    display:flex;
+    align-items:center;
+    gap:11px;
+    background:var(--bg-1);
+    border-radius:18px;
+    padding:11px 13px;
+    margin-bottom:9px;
+    transition: background .25s ease, transform .15s ease;
+    border:1px solid transparent;
+  }
+  .todo-item.checked{
+    background:var(--success);
+    border-color:var(--success-deep);
+  }
+  .todo-item.checked .todo-text{
+    text-decoration:line-through;
+    opacity:0.55;
+  }
+  .todo-check{
+    width:24px;height:24px;
+    flex-shrink:0;
+    border-radius:9px;
+    border:2.5px solid var(--lilac-deep);
+    background:#fff;
+    cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    font-size:14px;
+    color:#fff;
+    transition:all .2s ease;
+  }
+  .todo-item.checked .todo-check{
+    background:var(--success-deep);
+    border-color:var(--success-deep);
+    transform:scale(1.08) rotate(-6deg);
+  }
+  .todo-text{
+    flex:1;
+    font-size:14.5px;
+    font-weight:700;
+    color:var(--ink);
+  }
+  .todo-time{
+    font-size:11.5px;
+    font-weight:800;
+    color:var(--orange-ink);
+    background:var(--orange-1);
+    padding:5px 10px;
+    border-radius:11px;
+    white-space:nowrap;
+    border:1px solid var(--orange-2);
+  }
+  .todo-del{
+    border:none;
+    background:transparent;
+    color:var(--ink-soft);
+    font-size:16px;
+    cursor:pointer;
+    padding:3px 5px;
+    border-radius:8px;
+    transition:background .2s;
+  }
+  .todo-del:active{ background:var(--line); }
+  .todo-edit{
+    border:none;
+    background:transparent;
+    color:var(--lilac-deeper);
+    font-size:15px;
+    cursor:pointer;
+    padding:3px 5px;
+    border-radius:8px;
+    transition:background .2s;
+  }
+  .todo-edit:active{ background:var(--line); }
+  .edit-row{
+    display:flex;
+    flex-direction:column;
+    gap:9px;
+    background:#fff;
+    border:2px dashed var(--lilac-deep);
+    border-radius:18px;
+    padding:12px 13px;
+    margin-bottom:9px;
+  }
+  .edit-row .edit-fields{
+    display:flex;
+    gap:7px;
+    flex-wrap:wrap;
+  }
+  .edit-row input[type="text"]{
+    flex:1;
+    min-width:100px;
+    border:1.5px solid var(--line);
+    border-radius:11px;
+    padding:8px 10px;
+    font-family:inherit;
+    font-size:13px;
+    background:var(--bg-1);
+  }
+  .edit-row input[type="time"]{
+    width:98px;
+    border:1.5px solid var(--line);
+    border-radius:11px;
+    padding:8px 8px;
+    font-family:inherit;
+    font-size:13px;
+    background:var(--bg-1);
+  }
+  .edit-row .edit-emoji{
+    display:flex;
+    gap:5px;
+    flex-wrap:wrap;
+  }
+  .edit-row .edit-emoji button{
+    border:1.5px solid var(--line);
+    background:var(--bg-1);
+    border-radius:9px;
+    font-size:14px;
+    padding:5px 8px;
+    cursor:pointer;
+  }
+  .edit-row .edit-emoji button.active{
+    border-color:var(--orange-deep);
+    background:var(--orange-1);
+  }
+  .edit-actions{
+    display:flex;
+    gap:8px;
+  }
+  .edit-actions button{
+    flex:1;
+    border:none;
+    border-radius:12px;
+    padding:9px;
+    font-family:inherit;
+    font-weight:800;
+    font-size:12.5px;
+    cursor:pointer;
+  }
+  .edit-save{ background:var(--success-deep); color:#fff; }
+  .edit-cancel{ background:var(--bg-1); color:var(--ink); }
+  .add-todo-row{
+    display:flex;
+    gap:7px;
+    margin-top:8px;
+    flex-wrap:wrap;
+  }
+  .add-todo-row input[type="text"]{
+    flex:1;
+    min-width:110px;
+    border:1.5px solid var(--line);
+    border-radius:13px;
+    padding:10px 11px;
+    font-family:inherit;
+    font-size:13.5px;
+    background:var(--bg-1);
+  }
+  .add-todo-row input[type="time"]{
+    width:104px;
+    border:1.5px solid var(--line);
+    border-radius:13px;
+    padding:10px 8px;
+    font-family:inherit;
+    font-size:13.5px;
+    background:var(--bg-1);
+  }
+  .emoji-picker{
+    display:flex;
+    gap:6px;
+    flex-wrap:wrap;
+    margin:10px 0 2px;
+  }
+  .emoji-picker button{
+    border:1.5px solid var(--line);
+    background:var(--bg-1);
+    border-radius:11px;
+    font-size:16px;
+    padding:6px 9px;
+    cursor:pointer;
+    transition:all .15s;
+  }
+  .emoji-picker button.active{
+    border-color:var(--orange-deep);
+    background:var(--orange-1);
+    transform:scale(1.08);
+  }
+  .add-btn{
+    width:100%;
+    margin-top:10px;
+    border:none;
+    background:linear-gradient(135deg, var(--lilac-deep), var(--lilac-deeper));
+    color:#fff;
+    font-family:inherit;
+    font-weight:800;
+    font-size:13.5px;
+    padding:11px;
+    border-radius:15px;
+    cursor:pointer;
+    box-shadow:0 8px 16px -8px rgba(143,107,201,0.6);
+  }
+  .add-btn:active{transform:scale(0.97);}
+  .empty-hint{
+    text-align:center;
+    color:var(--ink-soft);
+    font-size:12.5px;
+    padding:14px 0;
+    font-weight:600;
+  }
+
+  /* ---------- Alarms ---------- */
+  .alarm-item{
+    display:flex;
+    align-items:center;
+    gap:11px;
+    background:var(--bg-1);
+    border-radius:16px;
+    padding:10px 13px;
+    margin-bottom:9px;
+  }
+  .alarm-time{
+    font-size:17px;
+    font-weight:800;
+    color:var(--lilac-ink);
+    min-width:62px;
+  }
+  .alarm-label{
+    flex:1;
+    font-size:12.5px;
+    color:var(--ink-soft);
+    font-weight:600;
+  }
+  .switch{
+    position:relative;
+    width:40px;height:23px;
+    flex-shrink:0;
+  }
+  .switch input{opacity:0;width:0;height:0;}
+  .slider{
+    position:absolute;inset:0;
+    background:#d8cff0;
+    border-radius:20px;
+    cursor:pointer;
+    transition:.2s;
+  }
+  .slider::before{
+    content:"";
+    position:absolute;
+    width:17px;height:17px;
+    left:3px;top:3px;
+    background:#fff;
+    border-radius:50%;
+    transition:.2s;
+    box-shadow:0 2px 4px rgba(0,0,0,.15);
+  }
+  .switch input:checked + .slider{background:var(--success-deep);}
+  .switch input:checked + .slider::before{transform:translateX(-17px);}
+  .add-alarm-row{
+    display:flex;
+    gap:7px;
+    margin-top:6px;
+  }
+  .add-alarm-row input[type="time"]{
+    width:112px;
+    border:1.5px solid var(--line);
+    border-radius:13px;
+    padding:10px 8px;
+    font-family:inherit;
+    font-size:13.5px;
+    background:var(--bg-1);
+  }
+  .add-alarm-row input[type="text"]{
+    flex:1;
+    border:1.5px solid var(--line);
+    border-radius:13px;
+    padding:10px 11px;
+    font-family:inherit;
+    font-size:13.5px;
+    background:var(--bg-1);
+  }
+  .alarm-note{
+    font-size:11px;
+    color:var(--ink-soft);
+    margin-top:10px;
+    line-height:1.8;
+    background:var(--orange-1);
+    padding:9px 11px;
+    border-radius:12px;
+    border:1px dashed var(--orange-2);
+  }
+  .ringing{
+    position:fixed;
+    inset:0;
+    background:rgba(61,51,80,0.6);
+    backdrop-filter:blur(2px);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:50;
+  }
+  .ringing.show{display:flex;}
+  .ringing-box{
+    background:#fff;
+    border-radius:24px;
+    padding:28px 26px;
+    text-align:center;
+    width:80%;
+    max-width:300px;
+    animation: shake 0.6s infinite;
+    box-shadow:var(--shadow-plush);
+    border:2px dashed var(--orange-deep);
+  }
+  @keyframes shake{
+    0%,100%{transform:rotate(0deg);}
+    25%{transform:rotate(-2deg);}
+    75%{transform:rotate(2deg);}
+  }
+  .ringing-box .big-time{
+    font-size:36px;
+    font-weight:800;
+    color:var(--lilac-ink);
+    margin-bottom:4px;
+  }
+  .ringing-box .ring-label{
+    font-size:13px;
+    color:var(--ink-soft);
+    margin-bottom:18px;
+    font-weight:600;
+  }
+  .ringing-box button{
+    border:none;
+    background:linear-gradient(135deg, var(--orange-2), var(--orange-deep));
+    color:var(--orange-ink);
+    font-family:inherit;
+    font-weight:800;
+    font-size:14px;
+    padding:12px 22px;
+    border-radius:15px;
+    cursor:pointer;
+  }
+
+  /* ---------- Mochi stage ---------- */
+  .mochi-caption{
+    position:fixed;
+    bottom:62px; left:0; right:0;
+    max-width:460px;
+    margin:0 auto;
+    text-align:center;
+    font-size:11px;
+    font-weight:700;
+    color:var(--lilac-ink);
+    padding:5px 0;
+    pointer-events:none;
+    z-index:40;
+  }
+  .mochi-stage{
+    position:fixed;
+    bottom:62px;left:0;right:0;
+    max-width:460px;
+    margin:0 auto;
+    height:206px;
+    background:linear-gradient(180deg, transparent 0%, var(--bg-2) 26%, var(--bg-2) 100%);
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+    overflow:hidden;
+    pointer-events:none;
+  }
+  .mochi-clouds{
+    position:absolute;
+    top:10px; left:0; right:0;
+    height:30px;
+    opacity:.55;
+  }
+  .mochi-clouds span{
+    position:absolute;
+    background:#fff;
+    border-radius:50%;
+  }
+  .mochi-clouds span:nth-child(1){ width:26px;height:14px; top:4px; left:12%; }
+  .mochi-clouds span:nth-child(2){ width:18px;height:10px; top:10px; left:16%; }
+  .mochi-clouds span:nth-child(3){ width:22px;height:12px; top:2px; right:18%; }
+  .mochi-clouds span:nth-child(4){ width:14px;height:8px; top:9px; right:14%; }
+  .mochi-hill{
+    position:absolute;
+    bottom:26px; left:-10%; right:-10%;
+    height:60px;
+    background:var(--lilac-deep);
+    opacity:.14;
+    border-radius:50%;
+  }
+  .mochi-ground{
+    position:absolute;
+    bottom:0;left:0;right:0;
+    height:38px;
+    background:linear-gradient(180deg, var(--lilac-deep), var(--lilac-deeper));
+    opacity:0.22;
+    border-radius:50% 50% 0 0 / 100% 100% 0 0;
+  }
+  .mochi-path{
+    position:absolute;
+    bottom:14px; left:0; right:0;
+    height:2px;
+    background-image: repeating-linear-gradient(90deg, var(--stitch) 0 8px, transparent 8px 16px);
+    opacity:.5;
+  }
+  .mochi-click-zone{
+    position:relative;
+    width:100%;
+    height:100%;
+    pointer-events:auto;
+    cursor:pointer;
+  }
+  .mochi-svg-wrap{
+    position:absolute;
+    bottom:30px;
+    left:50%;
+    width:130px;
+    height:150px;
+    transform:translateX(-50%);
+    transition: left 0.05s linear;
+    filter: drop-shadow(0 10px 10px rgba(70,56,104,0.18));
+  }
+  .mochi-shadow{
+    position:absolute;
+    bottom:22px;
+    left:50%;
+    width:74px; height:14px;
+    transform:translateX(-50%);
+    background:radial-gradient(ellipse, rgba(70,56,104,0.24) 0%, transparent 72%);
+    border-radius:50%;
+  }
+  .scene-prop{ position:absolute; filter: drop-shadow(0 4px 4px rgba(70,56,104,0.10)); }
+  .hidden-prop{ display:none !important; }
+
+  /* walking animation */
+  .mochi-svg-wrap.walking .mochi-body-group{
+    animation: bob 0.5s infinite ease-in-out;
+  }
+  @keyframes bob{
+    0%,100%{ transform: translateY(0) rotate(-2deg); }
+    50%{ transform: translateY(-6px) rotate(2deg); }
+  }
+
+  .tap-hint{
+    position:absolute;
+    top:8px;
+    right:50%;
+    transform:translateX(50%);
+    font-size:10.5px;
+    font-weight:700;
+    color:var(--lilac-ink);
+    background:rgba(255,255,255,0.85);
+    padding:4px 12px;
+    border-radius:11px;
+    pointer-events:none;
+    box-shadow:var(--shadow-soft);
+  }
+
+  ::selection{background:var(--orange-2);}
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <header>
+    <div class="top-row">
+      <div class="icon-btn">☰</div>
+      <div class="slogan">🌱 پیشرفت‌های بزرگ، با قدم‌های کوچیک</div>
+      <div class="icon-btn" id="bellBtn">🔔</div>
+    </div>
+    <div class="date-row" id="dateRow">📅 …</div>
+
+    <div class="stats-row">
+      <div class="stat-card points">
+        <div class="stat-icon">⭐</div>
+        <div>
+          <div class="stat-label">امتیاز من</div>
+          <div class="stat-value" id="pointsValue">۰</div>
+        </div>
+      </div>
+      <div class="stat-card streak">
+        <div class="stat-icon">🔥</div>
+        <div>
+          <div class="stat-label">روند من</div>
+          <div class="stat-value" id="streakValue">۰ روز</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="overall-progress">
+      <div class="row-top">
+        <span>پیشرفت امروز</span>
+        <span class="pct" id="progressPct">٪۰</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%;"></div></div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Week tracker -->
+    <section class="card">
+      <h2><span class="icon-dot">📅</span> پیشرفت هفتگی</h2>
+      <div class="week-row" id="weekRow"></div>
+      <button class="finish-day-btn" id="finishDayBtn">ثبت پیشرفت امروز</button>
+      <div class="trophy-banner" id="trophyBanner">
+        <span class="cup">🏆🥕</span>
+        یک هفته‌ی کامل! جام هویجی به موچی رسید
+      </div>
+    </section>
+
+    <!-- Todo list -->
+    <section class="card">
+      <h2><span class="icon-dot">✅</span> کارهای امروز</h2>
+      <div id="todoList"></div>
+      <div id="emptyHint" class="empty-hint">هنوز هدفی اضافه نشده — یکی اضافه کن!</div>
+
+      <div class="emoji-picker" id="emojiPicker"></div>
+      <div class="add-todo-row">
+        <input type="text" id="newTodoText" placeholder="مثلاً: ورزش" />
+        <input type="time" id="newTodoTime" />
+      </div>
+      <button class="add-btn" id="addTodoBtn">+ افزودن هدف</button>
+    </section>
+
+    <!-- Alarms -->
+    <section class="card">
+      <h2><span class="icon-dot">⏰</span> آلارم‌ها</h2>
+      <div id="alarmList"></div>
+      <div class="add-alarm-row">
+        <input type="time" id="newAlarmTime" />
+        <input type="text" id="newAlarmLabel" placeholder="یادداشت (اختیاری)" />
+      </div>
+      <button class="add-btn" id="addAlarmBtn">+ افزودن آلارم</button>
+      <div class="alarm-note">
+        این آلارم وقتی برنامه باز و تب فعال باشد به‌صدا در می‌آید. روی گوشی‌های شیائومی، برای اطمینان کامل، «مدیریت باتری» و «اجرا در پس‌زمینه» را برای مرورگر فعال کن.
+      </div>
+    </section>
+
+    <!-- Timers -->
+    <section class="card">
+      <h2><span class="icon-dot">⏱️</span> تایمرها</h2>
+      <div id="timerList"></div>
+      <div class="add-alarm-row">
+        <input type="number" id="newTimerMinutes" min="1" placeholder="دقیقه" style="width:90px;border:1.5px solid var(--line);border-radius:13px;padding:10px 8px;font-family:inherit;font-size:13.5px;background:var(--bg-1);" />
+        <input type="text" id="newTimerLabel" placeholder="برای چی؟ (اختیاری)" />
+      </div>
+      <button class="add-btn" id="addTimerBtn">+ افزودن تایمر</button>
+      <div class="alarm-note">با زدن ⏱️+ جلوی هر تایمر، مستقیم تایمر خودِ گوشی (اپ ساعت) با همون مدت شروع می‌شود.</div>
+    </section>
+
+  </main>
+
+  <!-- Mochi stage -->
+  <div class="mochi-stage">
+    <div class="mochi-clouds"><span></span><span></span><span></span><span></span></div>
+    <div class="mochi-hill"></div>
+    <div class="mochi-ground"></div>
+    <div class="mochi-path"></div>
+    <div class="mochi-click-zone" id="mochiClickZone">
+      <div class="tap-hint">روی موچی بزن 🐇</div>
+      <div class="mochi-shadow"></div>
+      <div class="mochi-svg-wrap" id="mochiWrap">
+
+        <!-- ===== scene props (behind / around mochi) ===== -->
+
+        <!-- bed + blanket (state 1 & 8) -->
+        <svg class="scene-prop hidden-prop" id="prop-bed" width="150" height="90" viewBox="0 0 150 90" style="left:-10px; bottom:0;">
+          <rect x="5" y="45" width="140" height="30" rx="10" fill="#c9b28a"/>
+          <rect x="0" y="35" width="150" height="20" rx="10" fill="#dcd0f7"/>
+          <rect x="10" y="20" width="34" height="20" rx="8" fill="#f5f2fd"/>
+        </svg>
+
+        <!-- desk + book (state 2) -->
+        <svg class="scene-prop hidden-prop" id="prop-desk" width="140" height="70" viewBox="0 0 140 70" style="left:5px; bottom:0;">
+          <rect x="20" y="40" width="100" height="10" fill="#c9b28a"/>
+          <rect x="26" y="50" width="8" height="18" fill="#b39b74"/>
+          <rect x="106" y="50" width="8" height="18" fill="#b39b74"/>
+          <path d="M50 30 L70 24 L90 30 L90 40 L70 34 L50 40 Z" fill="#ffb877"/>
+          <path d="M50 30 L70 24 L70 34 L50 40 Z" fill="#fff" opacity="0.5"/>
+        </svg>
+
+        <!-- breakfast bowl (state 3) -->
+        <svg class="scene-prop hidden-prop" id="prop-breakfast" width="120" height="60" viewBox="0 0 120 60" style="left:15px; bottom:0;">
+          <ellipse cx="60" cy="45" rx="34" ry="12" fill="#fff" stroke="#e6def7" stroke-width="2"/>
+          <circle cx="50" cy="38" r="9" fill="#ffcf7a"/>
+          <circle cx="68" cy="36" r="7" fill="#ff9f5a"/>
+          <rect x="90" y="28" width="14" height="18" rx="4" fill="#dcd0f7"/>
+        </svg>
+
+        <!-- lunch plate (state 4) -->
+        <svg class="scene-prop hidden-prop" id="prop-lunch" width="130" height="60" viewBox="0 0 130 60" style="left:5px; bottom:0;">
+          <ellipse cx="65" cy="46" rx="42" ry="13" fill="#fff" stroke="#e6def7" stroke-width="2"/>
+          <ellipse cx="50" cy="40" rx="12" ry="7" fill="#ffcf7a"/>
+          <circle cx="72" cy="38" r="8" fill="#8fc766"/>
+          <circle cx="84" cy="42" r="6" fill="#ff9f5a"/>
+        </svg>
+
+        <!-- Loafi the dog + house arch (state 6) -->
+        <svg class="scene-prop hidden-prop" id="prop-loafi" width="180" height="110" viewBox="0 0 180 110" style="left:-30px; bottom:0;">
+          <path d="M10 60 Q90 -10 170 60" fill="none" stroke="#dcd0f7" stroke-width="10" stroke-linecap="round" opacity="0.5"/>
+          <ellipse cx="35" cy="90" rx="28" ry="18" fill="#c99a63"/>
+          <circle cx="18" cy="70" r="16" fill="#c99a63"/>
+          <ellipse cx="10" cy="62" rx="6" ry="10" fill="#a97c46" transform="rotate(-20 10 62)"/>
+          <circle cx="13" cy="68" r="2.4" fill="#3a2e1a"/>
+          <circle cx="24" cy="68" r="2.4" fill="#3a2e1a"/>
+          <ellipse cx="18" cy="76" rx="4" ry="2.6" fill="#3a2e1a"/>
+          <ellipse cx="55" cy="98" rx="8" ry="4" fill="#a97c46"/>
+        </svg>
+
+        <!-- dinner table + moon (state 7) -->
+        <svg class="scene-prop hidden-prop" id="prop-dinner" width="140" height="80" viewBox="0 0 140 80" style="left:0; bottom:0;">
+          <circle cx="120" cy="14" r="9" fill="#ffe3c9"/>
+          <rect x="20" y="46" width="100" height="9" fill="#c9b28a"/>
+          <rect x="26" y="55" width="7" height="16" fill="#b39b74"/>
+          <rect x="107" y="55" width="7" height="16" fill="#b39b74"/>
+          <ellipse cx="70" cy="40" rx="26" ry="9" fill="#fff" stroke="#e6def7" stroke-width="2"/>
+          <circle cx="65" cy="36" r="6" fill="#ff9f5a"/>
+          <circle cx="78" cy="35" r="5" fill="#ffcf7a"/>
+        </svg>
+
+        <!-- ===== Mochi the bunny ===== -->
+        <svg id="mochiSvg" width="130" height="150" viewBox="0 0 130 150">
+          <defs>
+            <radialGradient id="bodyShade" cx="35%" cy="30%" r="75%">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="100%" stop-color="#f4eefe"/>
+            </radialGradient>
+          </defs>
+          <g id="mochiBodyGroup" class="mochi-body-group">
+            <!-- tail -->
+            <circle cx="108" cy="112" r="10" fill="#f7f4fc"/>
+
+            <!-- body -->
+            <ellipse cx="65" cy="105" rx="48" ry="38" fill="url(#bodyShade)" stroke="#ece6f9" stroke-width="2"/>
+            <ellipse cx="52" cy="92" rx="14" ry="9" fill="#ffffff" opacity="0.6"/>
+
+            <!-- paws -->
+            <ellipse cx="38" cy="138" rx="12" ry="8" fill="#ffffff" stroke="#ece6f9" stroke-width="2"/>
+            <ellipse cx="92" cy="138" rx="12" ry="8" fill="#ffffff" stroke="#ece6f9" stroke-width="2"/>
+            <ellipse cx="36" cy="140" rx="4" ry="2" fill="#ffd9c9" opacity="0.7"/>
+            <ellipse cx="90" cy="140" rx="4" ry="2" fill="#ffd9c9" opacity="0.7"/>
+
+            <!-- head -->
+            <circle cx="65" cy="62" r="42" fill="url(#bodyShade)" stroke="#ece6f9" stroke-width="2"/>
+
+            <!-- short ears -->
+            <ellipse cx="38" cy="24" rx="12" ry="16" fill="#ffffff" stroke="#ece6f9" stroke-width="2"/>
+            <ellipse cx="92" cy="24" rx="12" ry="16" fill="#ffffff" stroke="#ece6f9" stroke-width="2"/>
+            <ellipse cx="38" cy="26" rx="6" ry="9" fill="#ffd9c9"/>
+            <ellipse cx="92" cy="26" rx="6" ry="9" fill="#ffd9c9"/>
+
+            <!-- cheeks -->
+            <circle cx="35" cy="70" r="9" fill="#ffcda3"/>
+            <circle cx="95" cy="70" r="9" fill="#ffcda3"/>
+
+            <!-- mini arms -->
+            <ellipse cx="24" cy="100" rx="9" ry="7" fill="#ffffff" stroke="#ece6f9" stroke-width="2"/>
+            <ellipse cx="106" cy="100" rx="9" ry="7" fill="#ffffff" stroke="#ece6f9" stroke-width="2"/>
+
+            <!-- eyes: open state -->
+            <g id="eyesOpen">
+              <circle cx="52" cy="60" r="7" fill="#4a4458"/>
+              <circle cx="78" cy="60" r="7" fill="#4a4458"/>
+              <circle cx="54.5" cy="57.5" r="2.2" fill="#fff"/>
+              <circle cx="80.5" cy="57.5" r="2.2" fill="#fff"/>
+              <ellipse cx="45" cy="68" rx="5" ry="2.6" fill="#ffb8a3" opacity="0.55"/>
+              <ellipse cx="85" cy="68" rx="5" ry="2.6" fill="#ffb8a3" opacity="0.55"/>
+            </g>
+            <!-- eyes: closed state -->
+            <g id="eyesClosed" style="display:none;">
+              <path d="M45 60 Q52 65 59 60" stroke="#4a4458" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <path d="M71 60 Q78 65 85 60" stroke="#4a4458" stroke-width="3" fill="none" stroke-linecap="round"/>
+            </g>
+
+            <!-- nose + mouth -->
+            <ellipse cx="65" cy="72" rx="3.4" ry="2.6" fill="#ffb877"/>
+            <path d="M65 75 Q65 79 60 80 M65 75 Q65 79 70 80" stroke="#4a4458" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          </g>
+
+          <!-- blanket for sleeping states, drawn above body -->
+          <g id="blanketGroup" style="display:none;">
+            <path d="M18 118 Q65 96 112 118 L112 140 Q65 150 18 140 Z" fill="#d9c9f5" stroke="#c3aef0" stroke-width="2"/>
+            <path d="M18 124 Q65 104 112 124" fill="none" stroke="#c3aef0" stroke-width="1.4" stroke-dasharray="3 4" opacity="0.7"/>
+          </g>
+        </svg>
+
+      </div>
+    </div>
+  </div>
+  <div class="mochi-caption">هر بار برنامه رو باز کنی، موچی یه کار جدید انجام می‌ده 💜</div>
+
+</div>
+
+<!-- Bottom nav -->
+<div class="bottom-nav">
+  <button class="nav-item" id="navHome"><span class="nav-icon">🏠</span>خانه</button>
+  <button class="nav-item" id="navStats"><span class="nav-icon">📊</span>آمار</button>
+  <button class="nav-item center" id="navAdd"><span class="nav-icon">+</span></button>
+  <button class="nav-item" id="navSettings"><span class="nav-icon">⚙️</span>تنظیمات</button>
+  <button class="nav-item" id="navMochi"><span class="nav-icon">🐇</span>موچی</button>
+</div>
+
+<!-- Alarm ringing overlay -->
+<div class="ringing" id="ringingOverlay">
+  <div class="ringing-box">
+    <div class="big-time" id="ringingTime">۰۷:۰۰</div>
+    <div class="ring-label" id="ringingLabel">وقتشه!</div>
+    <button id="dismissAlarmBtn">خاموش کردن</button>
+  </div>
+</div>
+
+<script>
+/* ================= Persian digits helper ================= */
+function toFa(str){
+  const map = {'0':'۰','1':'۱','2':'۲','3':'۳','4':'۴','5':'۵','6':'۶','7':'۷','8':'۸','9':'۹'};
+  return String(str).replace(/[0-9]/g, d => map[d]);
+}
+
+/* ================= Storage helpers ================= */
+async function loadJSON(key, fallback){
+  try{
+    const raw = localStorage.getItem('mehrsana_' + key);
+    return raw !== null ? JSON.parse(raw) : fallback;
+  }catch(e){ return fallback; }
+}
+async function saveJSON(key, value){
+  try{ localStorage.setItem('mehrsana_' + key, JSON.stringify(value)); }
+  catch(e){ console.error('storage error', e); }
+}
+
+/* ================= Jalali date ================= */
+function toJalali(gy, gm, gd){
+  const g_d_m = [0,31,59,90,120,151,181,212,243,273,304,334];
+  let jy = (gy <= 1600) ? 0 : 979;
+  gy -= (gy <= 1600) ? 621 : 1600;
+  const gy2 = (gm > 2) ? (gy + 1) : gy;
+  let days = (365*gy) + (Math.floor((gy2+3)/4)) - (Math.floor((gy2+99)/100)) + (Math.floor((gy2+399)/400)) - 80 + gd + g_d_m[gm-1];
+  jy += 33*Math.floor(days/12053);
+  days %= 12053;
+  jy += 4*Math.floor(days/1461);
+  days %= 1461;
+  if (days > 365){ jy += Math.floor((days-1)/365); days = (days-1)%365; }
+  let jm, jd;
+  if (days < 186){ jm = 1 + Math.floor(days/31); jd = 1 + (days%31); }
+  else { jm = 7 + Math.floor((days-186)/30); jd = 1 + ((days-186)%30); }
+  return [jy, jm, jd];
+}
+const jalaliMonths = ['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+const weekFullLabels = ['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه'];
+function renderDate(){
+  const now = new Date();
+  const [jy, jm, jd] = toJalali(now.getFullYear(), now.getMonth()+1, now.getDate());
+  const wd = weekFullLabels[todayPersianIndex()];
+  document.getElementById('dateRow').textContent = `📅 ${wd} ${toFa(jd)} ${jalaliMonths[jm-1]}`;
+}
+
+/* ================= State ================= */
+let todos = [];
+let alarms = [];
+let weekProgress = [false,false,false,false,false,false,false]; // شنبه..جمعه
+let mochiState = 1; // 1..8
+let points = 0;
+let streak = 0;
+let timers = [];
+let selectedEmoji = '🏋️‍♂️';
+const EMOJI_OPTIONS = ['🏋️‍♂️','📚','💧','🎨','🧹','🎵','🌿','🍎','💻','🧘'];
+const weekLabels = ['ش','ی','د','س','چ','پ','ج'];
+let triggeredThisMinute = new Set();
+let audioCtx = null;
+
+/* ================= Init ================= */
+async function init(){
+  todos = await loadJSON('todos', [
+    {id: id(), text:'ورزش', time:'17:30', emoji:'🏋️‍♂️', checked:false},
+    {id: id(), text:'مطالعه درس', time:'09:00', emoji:'📚', checked:false},
+    {id: id(), text:'نوشیدن آب کافی', time:'12:00', emoji:'💧', checked:false},
+  ]);
+  alarms = await loadJSON('alarms', []);
+  weekProgress = await loadJSON('weekProgress', [false,false,false,false,false,false,false]);
+  mochiState = await loadJSON('mochiState', 1);
+  points = await loadJSON('points', 0);
+  streak = await loadJSON('streak', 0);
+  timers = await loadJSON('timers', []);
+
+  // each time the app is opened, Mochi moves on to the next scene automatically
+  mochiState = mochiState >= 8 ? 1 : mochiState + 1;
+  saveJSON('mochiState', mochiState);
+
+  buildEmojiPicker();
+  renderDate();
+  renderTodos();
+  renderWeek();
+  renderAlarms();
+  renderTimers();
+  renderStats();
+  applyMochiState();
+
+  document.getElementById('mochiClickZone').addEventListener('click', onMochiTap);
+  document.getElementById('addTodoBtn').addEventListener('click', addTodo);
+  document.getElementById('addAlarmBtn').addEventListener('click', addAlarm);
+  document.getElementById('addTimerBtn').addEventListener('click', addTimer);
+  document.getElementById('finishDayBtn').addEventListener('click', finishDay);
+  document.getElementById('dismissAlarmBtn').addEventListener('click', dismissAlarm);
+
+  document.getElementById('navHome').addEventListener('click', ()=> window.scrollTo({top:0, behavior:'smooth'}));
+  document.getElementById('navStats').addEventListener('click', ()=> document.querySelector('.week-row').scrollIntoView({behavior:'smooth', block:'center'}));
+  document.getElementById('navAdd').addEventListener('click', ()=>{
+    document.getElementById('newTodoText').scrollIntoView({behavior:'smooth', block:'center'});
+    setTimeout(()=> document.getElementById('newTodoText').focus(), 300);
+  });
+  document.getElementById('navSettings').addEventListener('click', ()=> document.getElementById('alarmList').scrollIntoView({behavior:'smooth', block:'center'}));
+  document.getElementById('navMochi').addEventListener('click', ()=> document.querySelector('.mochi-stage').scrollIntoView({behavior:'smooth', block:'end'}));
+  document.getElementById('bellBtn').addEventListener('click', ()=> document.getElementById('alarmList').scrollIntoView({behavior:'smooth', block:'center'}));
+
+  setInterval(checkAlarms, 15000);
+}
+
+function renderStats(){
+  document.getElementById('pointsValue').textContent = toFa(points);
+  document.getElementById('streakValue').textContent = toFa(streak) + ' روز';
+  const total = todos.length;
+  const done = todos.filter(t=>t.checked).length;
+  const pct = total ? Math.round((done/total)*100) : 0;
+  document.getElementById('progressPct').textContent = '٪' + toFa(pct);
+  document.getElementById('progressFill').style.width = pct + '%';
+}
+function id(){ return Math.random().toString(36).slice(2,10); }
+
+/* ================= Todos ================= */
+function buildEmojiPicker(){
+  const wrap = document.getElementById('emojiPicker');
+  wrap.innerHTML = '';
+  EMOJI_OPTIONS.forEach(e=>{
+    const b = document.createElement('button');
+    b.textContent = e;
+    if(e === selectedEmoji) b.classList.add('active');
+    b.addEventListener('click', ()=>{
+      selectedEmoji = e;
+      [...wrap.children].forEach(c=>c.classList.remove('active'));
+      b.classList.add('active');
+    });
+    wrap.appendChild(b);
+  });
+}
+
+let editingTodoId = null;
+let editEmojiChoice = '';
+
+function renderTodos(){
+  const list = document.getElementById('todoList');
+  const hint = document.getElementById('emptyHint');
+  list.innerHTML = '';
+  if(todos.length === 0){ hint.style.display = 'block'; return; }
+  hint.style.display = 'none';
+
+  const sorted = [...todos].sort((a,b)=> (a.time||'').localeCompare(b.time||''));
+  sorted.forEach(t=>{
+    if(editingTodoId === t.id){
+      list.appendChild(buildTodoEditRow(t));
+      return;
+    }
+    const row = document.createElement('div');
+    row.className = 'todo-item' + (t.checked ? ' checked' : '');
+    row.innerHTML = `
+      <div class="todo-check">${t.checked ? '✓' : ''}</div>
+      <div class="todo-text">${t.emoji} ${escapeHtml(t.text)}</div>
+      <div class="todo-time">${toFa(t.time || '--:--')}</div>
+      <button class="todo-edit">✎</button>
+      <button class="todo-del">✕</button>
+    `;
+    row.querySelector('.todo-check').addEventListener('click', ()=> toggleTodo(t.id));
+    row.querySelector('.todo-edit').addEventListener('click', ()=>{
+      editingTodoId = t.id; editEmojiChoice = t.emoji; renderTodos();
+    });
+    row.querySelector('.todo-del').addEventListener('click', ()=> deleteTodo(t.id));
+    list.appendChild(row);
+  });
+}
+
+function buildTodoEditRow(t){
+  const wrap = document.createElement('div');
+  wrap.className = 'edit-row';
+
+  const fields = document.createElement('div');
+  fields.className = 'edit-fields';
+  const textInput = document.createElement('input');
+  textInput.type = 'text'; textInput.value = t.text;
+  const timeInput = document.createElement('input');
+  timeInput.type = 'time'; timeInput.value = t.time || '';
+  fields.appendChild(textInput); fields.appendChild(timeInput);
+
+  const emojiWrap = document.createElement('div');
+  emojiWrap.className = 'edit-emoji';
+  EMOJI_OPTIONS.forEach(e=>{
+    const b = document.createElement('button');
+    b.textContent = e;
+    if(e === editEmojiChoice) b.classList.add('active');
+    b.addEventListener('click', ()=>{
+      editEmojiChoice = e;
+      [...emojiWrap.children].forEach(c=>c.classList.remove('active'));
+      b.classList.add('active');
+    });
+    emojiWrap.appendChild(b);
+  });
+
+  const actions = document.createElement('div');
+  actions.className = 'edit-actions';
+  const saveBtn = document.createElement('button');
+  saveBtn.className = 'edit-save'; saveBtn.textContent = 'ثبت تغییرات';
+  saveBtn.addEventListener('click', ()=>{
+    const newText = textInput.value.trim();
+    if(!newText) return;
+    t.text = newText;
+    t.time = timeInput.value;
+    t.emoji = editEmojiChoice || t.emoji;
+    saveJSON('todos', todos);
+    editingTodoId = null;
+    renderTodos();
+  });
+  const cancelBtn = document.createElement('button');
+  cancelBtn.className = 'edit-cancel'; cancelBtn.textContent = 'انصراف';
+  cancelBtn.addEventListener('click', ()=>{ editingTodoId = null; renderTodos(); });
+  actions.appendChild(saveBtn); actions.appendChild(cancelBtn);
+
+  wrap.appendChild(fields);
+  wrap.appendChild(emojiWrap);
+  wrap.appendChild(actions);
+  return wrap;
+}
+function escapeHtml(s){
+  const d = document.createElement('div'); d.textContent = s; return d.innerHTML;
+}
+
+function toggleTodo(tid){
+  const t = todos.find(x=>x.id===tid);
+  if(t){
+    t.checked = !t.checked;
+    points = Math.max(0, points + (t.checked ? 10 : -10));
+    saveJSON('todos', todos);
+    saveJSON('points', points);
+    renderTodos();
+    renderStats();
+  }
+}
+function deleteTodo(tid){
+  todos = todos.filter(x=>x.id!==tid);
+  saveJSON('todos', todos);
+  renderTodos();
+  renderStats();
+}
+function addTodo(){
+  const textEl = document.getElementById('newTodoText');
+  const timeEl = document.getElementById('newTodoTime');
+  const text = textEl.value.trim();
+  const time = timeEl.value;
+  if(!text) return;
+  todos.push({id:id(), text, time: time || '', emoji: selectedEmoji, checked:false});
+  saveJSON('todos', todos);
+  textEl.value=''; timeEl.value='';
+  renderTodos();
+  renderStats();
+}
+
+/* ================= Week progress ================= */
+function todayPersianIndex(){
+  const jsDay = new Date().getDay(); // 0=Sunday
+  return (jsDay + 1) % 7; // 0 = شنبه
+}
+function renderWeek(){
+  const row = document.getElementById('weekRow');
+  row.innerHTML = '';
+  const todayIdx = todayPersianIndex();
+  weekLabels.forEach((label, i)=>{
+    const col = document.createElement('div');
+    col.className = 'week-day' + (weekProgress[i] ? ' done' : '');
+    const sprout = document.createElement('div');
+    sprout.className = 'sprout';
+    const dot = document.createElement('div');
+    dot.className = 'week-dot' + (weekProgress[i] ? ' done' : '') + (i===todayIdx ? ' today' : '');
+    dot.textContent = weekProgress[i] ? '✓' : '';
+    const span = document.createElement('span');
+    span.textContent = label;
+    col.appendChild(sprout);
+    col.appendChild(dot);
+    col.appendChild(span);
+    row.appendChild(col);
+  });
+  const banner = document.getElementById('trophyBanner');
+  const allDone = weekProgress.every(Boolean);
+  banner.classList.toggle('show', allDone);
+}
+function finishDay(){
+  if(todos.length === 0) return;
+  const allChecked = todos.every(t=>t.checked);
+  if(!allChecked){
+    flashHint('همه‌ی هدف‌های امروز رو کامل کن تا این روز ثبت بشه');
+    return;
+  }
+  const idx = todayPersianIndex();
+  if(!weekProgress[idx]){
+    streak += 1;
+    points += 20;
+    saveJSON('streak', streak);
+    saveJSON('points', points);
+    renderStats();
+  }
+  weekProgress[idx] = true;
+  saveJSON('weekProgress', weekProgress);
+  renderWeek();
+  if(weekProgress.every(Boolean)){
+    setTimeout(()=>{
+      weekProgress = [false,false,false,false,false,false,false];
+      saveJSON('weekProgress', weekProgress);
+    }, 4000);
+  }
+}
+function flashHint(msg){
+  const hint = document.getElementById('emptyHint');
+  const prev = hint.textContent;
+  hint.textContent = msg;
+  hint.style.display = 'block';
+  hint.style.color = '#c9622f';
+  setTimeout(()=>{
+    hint.textContent = prev;
+    hint.style.display = todos.length ? 'none' : 'block';
+    hint.style.color = '';
+  }, 2200);
+}
+
+/* ================= Alarms ================= */
+let editingAlarmId = null;
+
+function renderAlarms(){
+  const list = document.getElementById('alarmList');
+  list.innerHTML = '';
+  if(alarms.length === 0) return;
+  const sorted = [...alarms].sort((a,b)=> a.time.localeCompare(b.time));
+  sorted.forEach(a=>{
+    if(editingAlarmId === a.id){
+      list.appendChild(buildAlarmEditRow(a));
+      return;
+    }
+    const row = document.createElement('div');
+    row.className = 'alarm-item';
+    row.innerHTML = `
+      <div class="alarm-time">${toFa(a.time)}</div>
+      <div class="alarm-label">${escapeHtml(a.label || '')}</div>
+      <label class="switch">
+        <input type="checkbox" ${a.enabled ? 'checked' : ''}>
+        <span class="slider"></span>
+      </label>
+      <button class="todo-edit phone-alarm-btn" title="افزودن به آلارم گوشی">⏰+</button>
+      <button class="todo-edit">✎</button>
+      <button class="todo-del">✕</button>
+    `;
+    row.querySelector('input[type="checkbox"]').addEventListener('change', (e)=>{
+      a.enabled = e.target.checked;
+      saveJSON('alarms', alarms);
+    });
+    row.querySelector('.phone-alarm-btn').addEventListener('click', ()=> addToPhoneAlarm(a));
+    row.querySelectorAll('.todo-edit')[1].addEventListener('click', ()=>{
+      editingAlarmId = a.id; renderAlarms();
+    });
+    row.querySelector('.todo-del').addEventListener('click', ()=>{
+      alarms = alarms.filter(x=>x.id!==a.id);
+      saveJSON('alarms', alarms);
+      renderAlarms();
+    });
+    list.appendChild(row);
+  });
+}
+
+function addToPhoneAlarm(a){
+  const [hhStr, mmStr] = (a.time || '00:00').split(':');
+  const hh = parseInt(hhStr, 10) || 0;
+  const mm = parseInt(mmStr, 10) || 0;
+  const safeLabel = (a.label || 'یادآوری پلنر مهرسانا').replace(/[;#]/g, '');
+  const ua = navigator.userAgent || '';
+  if(/Android/i.test(ua)){
+    const intentUrl = `intent:#Intent;action=android.intent.action.SET_ALARM;i.android.intent.extra.alarm.HOUR=${hh};i.android.intent.extra.alarm.MINUTES=${mm};S.android.intent.extra.alarm.MESSAGE=${safeLabel};end`;
+    window.location.href = intentUrl;
+  } else {
+    alert('این دکمه فقط روی اندروید (Chrome) کار می‌کند. روی آیفون، آلارم را دستی توی اپ ساعت اضافه کن: ' + toFa(a.time));
+  }
+}
+
+function buildAlarmEditRow(a){
+  const wrap = document.createElement('div');
+  wrap.className = 'edit-row';
+
+  const fields = document.createElement('div');
+  fields.className = 'edit-fields';
+  const timeInput = document.createElement('input');
+  timeInput.type = 'time'; timeInput.value = a.time;
+  const labelInput = document.createElement('input');
+  labelInput.type = 'text'; labelInput.value = a.label || ''; labelInput.placeholder = 'یادداشت (اختیاری)';
+  fields.appendChild(timeInput); fields.appendChild(labelInput);
+
+  const actions = document.createElement('div');
+  actions.className = 'edit-actions';
+  const saveBtn = document.createElement('button');
+  saveBtn.className = 'edit-save'; saveBtn.textContent = 'ثبت تغییرات';
+  saveBtn.addEventListener('click', ()=>{
+    if(!timeInput.value) return;
+    a.time = timeInput.value;
+    a.label = labelInput.value.trim();
+    saveJSON('alarms', alarms);
+    editingAlarmId = null;
+    renderAlarms();
+  });
+  const cancelBtn = document.createElement('button');
+  cancelBtn.className = 'edit-cancel'; cancelBtn.textContent = 'انصراف';
+  cancelBtn.addEventListener('click', ()=>{ editingAlarmId = null; renderAlarms(); });
+  actions.appendChild(saveBtn); actions.appendChild(cancelBtn);
+
+  wrap.appendChild(fields);
+  wrap.appendChild(actions);
+  return wrap;
+}
+function addAlarm(){
+  const timeEl = document.getElementById('newAlarmTime');
+  const labelEl = document.getElementById('newAlarmLabel');
+  const time = timeEl.value;
+  if(!time) return;
+  if('Notification' in window && Notification.permission === 'default'){
+    Notification.requestPermission();
+  }
+  alarms.push({id:id(), time, label: labelEl.value.trim(), enabled:true});
+  saveJSON('alarms', alarms);
+  timeEl.value=''; labelEl.value='';
+  renderAlarms();
+}
+function checkAlarms(){
+  const now = new Date();
+  const hh = String(now.getHours()).padStart(2,'0');
+  const mm = String(now.getMinutes()).padStart(2,'0');
+  const current = `${hh}:${mm}`;
+  alarms.filter(a=>a.enabled && a.time===current).forEach(a=>{
+    const key = a.id + '|' + current;
+    if(!triggeredThisMinute.has(key)){
+      triggeredThisMinute.add(key);
+      ringAlarm(a);
+    }
+  });
+  if(mm === '00') triggeredThisMinute.clear();
+}
+function ringAlarm(a){
+  document.getElementById('ringingTime').textContent = toFa(a.time);
+  document.getElementById('ringingLabel').textContent = a.label || 'وقتشه!';
+  document.getElementById('ringingOverlay').classList.add('show');
+  playBeep();
+  if('Notification' in window && Notification.permission === 'granted'){
+    new Notification('⏰ آلارم پلنر مهرسانا', { body: a.label || toFa(a.time) });
+  }
+}
+function playBeep(){
+  try{
+    if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    let t = audioCtx.currentTime;
+    for(let i=0;i<4;i++){
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = 880;
+      gain.gain.setValueAtTime(0.15, t);
+      osc.connect(gain).connect(audioCtx.destination);
+      osc.start(t);
+      osc.stop(t + 0.25);
+      t += 0.4;
+    }
+  }catch(e){}
+}
+function dismissAlarm(){
+  document.getElementById('ringingOverlay').classList.remove('show');
+}
+
+/* ================= Timers ================= */
+function renderTimers(){
+  const list = document.getElementById('timerList');
+  list.innerHTML = '';
+  if(timers.length === 0) return;
+  timers.forEach(t=>{
+    const row = document.createElement('div');
+    row.className = 'alarm-item';
+    row.innerHTML = `
+      <div class="alarm-time">${toFa(t.minutes)} د</div>
+      <div class="alarm-label">${escapeHtml(t.label || '')}</div>
+      <button class="todo-edit phone-alarm-btn" title="شروع تایمر روی گوشی">⏱️+</button>
+      <button class="todo-del">✕</button>
+    `;
+    row.querySelector('.phone-alarm-btn').addEventListener('click', ()=> addToPhoneTimer(t));
+    row.querySelector('.todo-del').addEventListener('click', ()=>{
+      timers = timers.filter(x=>x.id!==t.id);
+      saveJSON('timers', timers);
+      renderTimers();
+    });
+    list.appendChild(row);
+  });
+}
+function addTimer(){
+  const minEl = document.getElementById('newTimerMinutes');
+  const labelEl = document.getElementById('newTimerLabel');
+  const minutes = parseInt(minEl.value, 10);
+  if(!minutes || minutes <= 0) return;
+  timers.push({id:id(), minutes, label: labelEl.value.trim()});
+  saveJSON('timers', timers);
+  minEl.value=''; labelEl.value='';
+  renderTimers();
+}
+function addToPhoneTimer(t){
+  const seconds = t.minutes * 60;
+  const safeLabel = (t.label || 'تایمر پلنر مهرسانا').replace(/[;#]/g, '');
+  const ua = navigator.userAgent || '';
+  if(/Android/i.test(ua)){
+    const intentUrl = `intent:#Intent;action=android.intent.action.SET_TIMER;i.android.intent.extra.alarm.LENGTH=${seconds};S.android.intent.extra.alarm.MESSAGE=${safeLabel};b.android.intent.extra.alarm.SKIP_UI=false;end`;
+    window.location.href = intentUrl;
+  } else {
+    alert('این دکمه فقط روی اندروید (Chrome) کار می‌کند.');
+  }
+}
+
+/* ================= Mochi cycle ================= */
+const PROP_IDS = ['prop-bed','prop-desk','prop-breakfast','prop-lunch','prop-loafi','prop-dinner'];
+
+function onMochiTap(){
+  mochiState = mochiState >= 8 ? 1 : mochiState + 1;
+  saveJSON('mochiState', mochiState);
+  applyMochiState();
+  playChirp();
+}
+function playChirp(){
+  try{
+    if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const t = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(520, t);
+    osc.frequency.exponentialRampToValueAtTime(880, t + 0.12);
+    gain.gain.setValueAtTime(0.001, t);
+    gain.gain.exponentialRampToValueAtTime(0.18, t + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
+    osc.connect(gain).connect(audioCtx.destination);
+    osc.start(t);
+    osc.stop(t + 0.18);
+  }catch(e){}
+}
+
+function applyMochiState(){
+  const wrap = document.getElementById('mochiWrap');
+  const eyesOpen = document.getElementById('eyesOpen');
+  const eyesClosed = document.getElementById('eyesClosed');
+  const blanket = document.getElementById('blanketGroup');
+
+  PROP_IDS.forEach(pid => document.getElementById(pid).classList.add('hidden-prop'));
+  wrap.classList.remove('walking');
+  eyesOpen.style.display = 'inline';
+  eyesClosed.style.display = 'none';
+  blanket.style.display = 'none';
+  wrap.style.left = '50%';
+  wrap.style.transform = 'translateX(-50%)';
+
+  switch(mochiState){
+    case 1: // sleeping in bed
+    case 8:
+      show('prop-bed'); eyesClosed.style.display='inline'; eyesOpen.style.display='none';
+      blanket.style.display='inline';
+      break;
+    case 2: // studying
+      show('prop-desk');
+      break;
+    case 3: // breakfast
+      show('prop-breakfast');
+      break;
+    case 4: // lunch
+      show('prop-lunch');
+      break;
+    case 5: // walking
+      wrap.classList.add('walking');
+      startWalkLoop();
+      break;
+    case 6: // at Loafi's
+      show('prop-loafi');
+      break;
+    case 7: // dinner
+      show('prop-dinner');
+      break;
+  }
+}
+function show(pid){ document.getElementById(pid).classList.remove('hidden-prop'); }
+
+let walkTimer = null;
+function startWalkLoop(){
+  if(walkTimer) clearInterval(walkTimer);
+  const wrap = document.getElementById('mochiWrap');
+  let dir = 1;
+  let pos = 50; // percent
+  walkTimer = setInterval(()=>{
+    if(mochiState !== 5){ clearInterval(walkTimer); return; }
+    pos += dir * 1.2;
+    if(pos > 78){ dir = -1; }
+    if(pos < 22){ dir = 1; }
+    wrap.style.left = pos + '%';
+    wrap.style.transform = `translateX(-50%) scaleX(${dir})`;
+  }, 90);
+}
+
+init();
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(()=>{});
+  });
+}
+
+</script>
+</body>
+</html>
